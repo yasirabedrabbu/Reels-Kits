@@ -4,8 +4,8 @@ import numpy as np
 
 # ===== VOLUME: shudhu ei number-gulo bodlan (kom = aste) =====
 RAIN_VOL = 0.022    # brishti: khub halka. Aro halka 0.012, ektu beshi 0.035
-SFX_VOL = 0.55      # tuk-tak sound
-MUSIC_VOL = 0.45    # background music
+SFX_VOL = 0.30      # tuk-tak sound
+MUSIC_VOL = 0.35    # background music
 # ============================================================
 
 SR = 44100
