@@ -1,0 +1,73 @@
+name: Render videos
+on: workflow_dispatch
+
+jobs:
+  render:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: long-part1, id: long, frames: "0-6962"}
+          - {name: long-part2, id: long, frames: "6963-13925"}
+          - {name: long-part3, id: long, frames: "13926-20888"}
+          - {name: long-part4, id: long, frames: "20889-27849"}
+          - {name: reel-1, id: reel-1, frames: ""}
+          - {name: reel-2, id: reel-2, frames: ""}
+          - {name: reel-3, id: reel-3, frames: ""}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run check
+      - name: Render picture
+        run: |
+          EXTRA=""
+          if [ -n "${{ matrix.frames }}" ]; then EXTRA="--frames=${{ matrix.frames }}"; fi
+          npx remotion render src/index.ts ${{ matrix.id }} out/${{ matrix.name }}.mp4 --codec=h264 --crf=18 --muted --props='{"withAudio":false}' $EXTRA
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.name }}
+          path: out/${{ matrix.name }}.mp4
+          retention-days: 3
+
+  finish:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts
+          merge-multiple: true
+      - name: Make audio
+        run: python3 scripts/make_audio.py
+      - name: Join and add audio
+        run: |
+          mkdir -p out
+          for i in 1 2 3 4; do echo "file '$PWD/parts/long-part$i.mp4'"; done > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -c copy parts/long.mp4
+          for v in long reel-1 reel-2 reel-3; do
+            ffmpeg -v error -i parts/$v.mp4 -i public/mix/$v.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k -ar 48000 -ac 2 -movflags +faststart -shortest out/$v.mp4
+          done
+      - name: Check output
+        run: |
+          for f in out/*.mp4; do
+            echo "== $f"
+            ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,channels:format=duration -of compact "$f"
+            ffmpeg -hide_banner -nostats -i "$f" -af ebur128=peak=true -f null - 2>&1 | grep -A12 "Summary:" | grep -E "I:|Peak:"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-videos
+          path: out/*.mp4
