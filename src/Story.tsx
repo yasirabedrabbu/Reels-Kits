@@ -37,11 +37,15 @@ const mouth = (id: string, t: number): {viseme: Viseme; open: number} => {
   return {viseme: word ? visemeOf(String(word[0]), (t - Number(word[1])) / (Number(word[2]) - Number(word[1]))) : 'half', open};
 };
 
-const ActorView = ({a, t, local, len, n, silhouette}: {a: Actor; t: number; local: number; len: number; n: number; silhouette: boolean}) => {
+const SIT = ['sit', 'sitTalk', 'eat', 'draw', 'slump', 'pedal'];
+// Wide shot-e figure ektu chhoto (matha frame-er upore kete jay na), baki shot-e ager moto
+const scaleOf = (a: Actor, n: number, cam: Shot['cam']) => a.s ?? (cam === 'wide' ? (n > 1 ? 0.76 : 0.8) : n > 1 ? 0.9 : 1);
+
+const ActorView = ({a, t, local, len, n, cam, silhouette}: {a: Actor; t: number; local: number; len: number; n: number; cam: Shot['cam']; silhouette: boolean}) => {
   const x = a.to === undefined ? a.x : interpolate(local, [0, len], [a.x, a.to], clamp);
   const arrived = a.to !== undefined && local > len - 0.05;
   const m = mouth(a.id, t);
-  const scale = a.s ?? (n > 1 ? 0.9 : 1);
+  const scale = scaleOf(a, n, cam);
   return (
     <g transform={`translate(${x} ${a.y ?? 1470}) scale(${scale})`} style={silhouette ? {filter: 'brightness(0.18)'} : undefined}>
       <Character look={cast[a.id]} t={t} seed={a.id.length} act={arrived ? 'idle' : a.act} mood={a.mood} viseme={m.viseme} open={m.open} face={a.face} lookX={a.lookX} />
@@ -85,6 +89,14 @@ const ShotView = ({shot, end, t}: {shot: Shot; end: number; t: number}) => {
   let camY = shot.cam === 'close' ? 860 : shot.cam === 'push' ? interpolate(pp, [0, 1], [1040, 920]) : wide ? 1060 : 1040;
   // reel-e duijon thakle zoom kom, jate keu kata na pore
   let zoom = !wide && people.length > 1 ? Math.min(z, 1080 / (Math.abs((people[0].to ?? people[0].x) - (people[1].to ?? people[1].x)) + 380)) : z;
+  // 16:9-e mathar upore kombokhom 70px jayga
+  if (wide && shot.cam !== 'close' && people.length) {
+    const headTop = Math.min(...people.map((p) => {
+      const sc = scaleOf(p, people.length, shot.cam);
+      return (p.y ?? 1470) - 880 * sc + (SIT.includes(p.act) ? 95 * sc : 0);
+    }));
+    camY = Math.min(camY, headTop + (height / 2 - 70) / zoom);
+  }
   if (tea) { camX = 960; camY = 1030; zoom = 1.04 + 0.08 * pp; }
   if (ride) { camX = 940; camY = 1060; zoom = (wide ? 1.05 : 1) + 0.06 * pp; }
   if (marking) { camX = wide ? 1060 : 1120; zoom = wide ? 1.14 : 1; }
@@ -96,7 +108,7 @@ const ShotView = ({shot, end, t}: {shot: Shot; end: number; t: number}) => {
   return (
     <svg viewBox={`0 0 ${width} ${height}`} width="100%" height="100%" style={fx.includes('sepia') || tea ? {filter: 'sepia(0.85) contrast(0.95)'} : undefined}>
       <g transform={`translate(${width / 2 + hand} ${height / 2}) scale(${zoom}) translate(${-camX} ${-camY})`} style={insert ? {filter: 'blur(14px) brightness(0.5)'} : undefined}>
-        {tea ? <TeaStall t={t} /> : <Background kind={shot.bg} t={t} />}
+        {tea ? <TeaStall t={t} /> : <Background kind={shot.bg} t={t} local={local} />}
         {(shot.bg === 'street' || shot.bg === 'gate') && <Drivers t={t} />}
         {doorway && <Doorway x={1250} />}
         {(lampOn || fx.includes('lampOff')) && !fx.includes('table') && !doorway && <StandLamp x={lampX} on={lampOn} />}
@@ -104,7 +116,7 @@ const ShotView = ({shot, end, t}: {shot: Shot; end: number; t: number}) => {
         {fx.includes('bus') && <Bus x={1050 + local * 330} y={1380} s={0.9} />}
         {ride && <RickshawRide t={t} open={mouth('puller', t).open} />}
         {lying && <Sleeper t={t} phone={at === 115} />}
-        {!ride && !lying && people.map((a, i) => <ActorView key={a.id + i} a={a} t={t} local={local} len={len} n={people.length} silhouette={fx.includes('silhouette')} />)}
+        {!ride && !lying && people.map((a, i) => <ActorView key={a.id + i} a={a} t={t} local={local} len={len} n={people.length} cam={shot.cam} silhouette={fx.includes('silhouette')} />)}
         {marking && <Marker x={1375} y={1020} rot={40 + Math.sin(t * 8) * 12} />}
         {fx.includes('busIn') && <Bus x={interpolate(local, [0, len * 0.8], [2200, 1270], {...clamp, easing: Easing.out(Easing.ease)})} y={1440} />}
         {ticketBuy && local > len * 0.35 && <Conductor t={t} viseme="rest" />}
@@ -176,7 +188,7 @@ export const Story = ({from, to, hook, cta, audio, withAudio}: StoryProps) => {
   const wide = width > height;
   const card = (text: string, bg: string, top: number, opacity: number) => (
     <div style={{position: 'absolute', top, left: 70, right: 70, display: 'flex', justifyContent: 'center', opacity}}>
-      <div style={{background: bg, border: `6px solid ${C.line}`, borderRadius: 30, padding: '18px 40px', color: C.text, font: `700 ${wide ? 60 : 68}px/1.45 'Hind Siliguri'`, textAlign: 'center'}}>{text}</div>
+      <div style={{background: bg, border: `6px solid ${C.line}`, borderRadius: 30, padding: '18px 40px', color: C.text, font: `700 ${wide ? 54 : 68}px/1.4 'Hind Siliguri'`, textAlign: 'center'}}>{text}</div>
     </div>
   );
 
@@ -186,8 +198,8 @@ export const Story = ({from, to, hook, cta, audio, withAudio}: StoryProps) => {
       <AbsoluteFill style={{background: `radial-gradient(ellipse at center, transparent 58%, ${C.line}99 100%)`}} />
       <AbsoluteFill style={{opacity: 0.1, backgroundImage: `radial-gradient(${C.white} 1px, transparent 1.4px), radial-gradient(${C.line} 1px, transparent 1.4px)`, backgroundSize: '7px 7px, 11px 11px', backgroundPosition: `${(frame % 5) * 2}px ${(frame % 3) * 3}px, 3px 5px`}} />
       <Caption t={t} />
-      {hook && local < 3 && card(hook, C.amber, wide ? 70 : 220, interpolate(local, [0, 0.2, 2.6, 3], [0.6, 1, 1, 0], clamp))}
-      {cta && local > dur - 2.4 && card(cta, C.paper, wide ? 70 : 220, interpolate(local, [dur - 2.4, dur - 2], [0, 1], clamp))}
+      {hook && local < 3 && card(hook, C.amber, wide ? 40 : 220, interpolate(local, [0, 0.2, 2.6, 3], [0.6, 1, 1, 0], clamp))}
+      {cta && local > dur - 2.4 && card(cta, C.paper, wide ? 40 : 220, interpolate(local, [dur - 2.4, dur - 2], [0, 1], clamp))}
       {withAudio && <Audio src={staticFile(audio)} />}
     </AbsoluteFill>
   );

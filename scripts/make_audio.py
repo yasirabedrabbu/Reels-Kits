@@ -32,6 +32,53 @@ music = np.zeros((N, 2), np.float32)
 amb = np.zeros((N, 2), np.float32)
 rain = np.zeros((N, 2), np.float32)
 
+# ---- File na thakle code diye sound banano (fallback) ----
+def synth(name):
+    rng = np.random.default_rng(len(name) * 7 + 1)
+    tt = lambda sec: np.arange(int(sec * SR)) / SR
+    smooth = lambda x, k: np.convolve(x, np.ones(k) / k, 'same')
+    if name == 'bell':          # rickshaw bell: duto "tring"
+        t = tt(1.2); x = np.zeros_like(t)
+        for st in (0.0, 0.28):
+            m = t >= st; u = t[m] - st
+            x[m] += (np.sin(2 * np.pi * 2350 * u) + 0.6 * np.sin(2 * np.pi * 3170 * u)) * np.exp(-u * 7)
+    elif name == 'horn':        # bus/gari horn
+        t = tt(0.7)
+        x = smooth(np.sign(np.sin(2 * np.pi * 415 * t)) + np.sign(np.sin(2 * np.pi * 520 * t)), 8)
+        x *= np.minimum(1, np.minimum(t / 0.03, (t[-1] - t) / 0.08))
+    elif name == 'bus':         # engine rumble
+        t = tt(5)
+        x = smooth(rng.standard_normal(len(t)), 200) * 8 + 0.4 * np.sin(2 * np.pi * 55 * t) * (1 + 0.3 * np.sin(2 * np.pi * 3 * t))
+    elif name == 'paper':       # kagoj-er khoskhosh
+        t = tt(0.6); n = rng.standard_normal(len(t))
+        x = (n - smooth(n, 6)) * np.exp(-t * 5) * (0.4 + np.abs(np.sin(2 * np.pi * 23 * t)))
+    elif name == 'shutter':     # lohar shutter namar khorkhor + shesh-e dhakka
+        t = tt(1.6); n = rng.standard_normal(len(t))
+        rattle = (np.sin(2 * np.pi * 22 * t) > 0.6).astype(float)
+        x = smooth(n, 4) * (0.3 + rattle) * np.minimum(1, t / 0.05)
+        m = t >= 1.45; u = t[m] - 1.45
+        x[m] += 1.5 * np.sin(2 * np.pi * 180 * u) * np.exp(-u * 25)
+    elif name == 'clock':       # tik tok
+        t = tt(8); x = np.zeros_like(t)
+        for s in range(8):
+            i = int(s * SR); u = t[i:i + int(0.03 * SR)] - s
+            x[i:i + len(u)] += np.sin(2 * np.pi * (1800 if s % 2 else 1400) * u) * np.exp(-u * 300)
+    elif name == 'birds':       # bhorer pakhi
+        t = tt(8); x = np.zeros_like(t)
+        for _ in range(26):
+            st = rng.uniform(0, 7.7); d = rng.uniform(0.05, 0.12)
+            i = int(st * SR); u = np.arange(int(d * SR)) / SR
+            f0 = rng.uniform(2600, 3800)
+            x[i:i + len(u)] += np.sin(2 * np.pi * (f0 * u + 9000 * u * u)) * np.sin(np.pi * u / d)
+    elif name == 'crickets':    # raater jhijhi poka
+        t = tt(4)
+        x = np.sin(2 * np.pi * 4600 * t) * ((t * 30) % 1 < 0.5) * ((t % 1.2) < 0.5)
+    else:
+        return None
+    x = x.astype(np.float32)
+    x /= max(1e-6, float(np.percentile(np.abs(x), 99.5)))
+    return np.stack([x, x], 1)
+
 def load(name):
     af = 'highpass=f=150,lowpass=f=6500' if name == 'rain' else 'highpass=f=60'
     for ext in ('mp3', 'wav', 'm4a'):
@@ -40,8 +87,12 @@ def load(name):
             x = pcm(p, af)
             print('pawa geche:', p)
             return x / max(1e-6, float(np.percentile(np.abs(x), 99.5)))
-    print('pawa jayni:', name)
-    return None
+    if name == 'music-emotional':
+        print('pawa jayni: music-emotional -> music-sad use hobe')
+        return load('music-sad')
+    s = synth(name)
+    print(('synth sound: ' if s is not None else 'pawa jayni: ') + name)
+    return s
 
 names = ['music-sad', 'music-hope', 'music-emotional', 'rain', 'machine', 'horn', 'bus',
          'bell', 'paper', 'shutter', 'clock', 'birds', 'crickets']
@@ -92,15 +143,17 @@ for name, s, e in [('music-sad', 0, 121.7), ('music-hope', 121.7, 196), ('music-
 # ---- Ambience: (nam, shuru, shesh, volume) ----
 for name, s, e, g in [('machine', 41.2, 54.8, .10), ('machine', 121.7, 147, .10), ('machine', 176.6, 186, .08),
                       ('machine', 244.7, 251, .12), ('machine', 403.6, 424, .05), ('clock', 86, 99.5, .03),
-                      ('clock', 117, 121.7, .07), ('clock', 193, 203, .04), ('bus', 20.5, 25.5, .16),
-                      ('bus', 432.4, 437.4, .12), ('crickets', 298, 376, .03), ('birds', 424.5, 450, .09),
-                      ('birds', 458, END, .09)]:
+                      ('clock', 117, 121.7, .07), ('clock', 186.6, 188.7, .06), ('clock', 193, 203, .04),
+                      ('bus', 20.5, 25.5, .16), ('bus', 432.4, 437.4, .12), ('crickets', 298, 376, .03),
+                      ('birds', 424.5, 450, .09), ('birds', 458, END, .09)]:
     loop(name, s, e, g)
 
 # ---- Ekbar bajbe: (nam, volume, shomoy...) ----
-for name, g, times in [('bell', .12, [1.8, 3.4, 67.4, 70.2]), ('shutter', .2, [13.2]),
+for name, g, times in [('bell', .12, [1.8, 3.4, 67.4, 70.2]),
+                       ('shutter', .08, [5.0, 5.85, 6.7, 7.55]), ('shutter', .2, [13.2]),
                        ('horn', .14, [20.8]), ('horn', .06, [228, 433.2]),
-                       ('paper', .14, [36.8, 165.8, 188.9, 215.4, 221, 236.3, 259.8, 265.8, 277, 287, 291, 434.8])]:
+                       ('paper', .14, [36.8, 46.0, 47.7, 49.5, 69.5, 165.8, 188.9, 215.4, 221, 236.3,
+                                       259.8, 265.8, 277, 287, 291, 420.4, 434.8])]:
     for t in times:
         one(name, t, g)
 
