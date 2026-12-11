@@ -1,0 +1,10 @@
+{
+  "fps": 60,
+  "gap": 0.5,
+  "comps": [
+    {"id": "Long",   "width": 1920, "height": 1080, "segments": [{"voice": 1}, {"voice": 2}, {"voice": 3}, {"voice": 4}, {"voice": 5}]},
+    {"id": "Short1", "width": 1080, "height": 1920, "segments": [{"voice": 3}]},
+    {"id": "Short2", "width": 1080, "height": 1920, "segments": [{"voice": 4, "from": 59.0}, {"voice": 5}]},
+    {"id": "Short3", "width": 1080, "height": 1920, "segments": [{"voice": 1}]}
+  ]
+}
