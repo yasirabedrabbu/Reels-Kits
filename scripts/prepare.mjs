@@ -3,9 +3,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 
 const strict = process.argv.includes('--strict');
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
 const wr = (p, o) => fs.writeFileSync(path.join(root, p), JSON.stringify(o, null, 1));
 const edit = rd('src/data/edit.json');
