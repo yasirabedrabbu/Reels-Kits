@@ -5,8 +5,9 @@ import '@fontsource/hind-siliguri/700.css';
 import captions from './captions.json';
 import envelope from './envelope.json';
 import {Character, Viseme} from './Character';
-import {Background, Bus, Glow, Rain, Rickshaw} from './Scenery';
+import {Background, Bus, Glow, Rain} from './Scenery';
 import {InsertArt} from './Inserts';
+import {BookIntoBag, Conductor, Doorway, Drivers, Marker, Poster, RickshawRide, Sleeper, StandLamp, TeaStall} from './Extras';
 import {Actor, dialogue, Shot, shots} from './shots';
 import {C, cast} from './theme';
 
@@ -53,6 +54,25 @@ const ShotView = ({shot, end, t}: {shot: Shot; end: number; t: number}) => {
   const wide = width > height;
   const len = end - shot.s, local = t - shot.s;
   const fx = shot.fx ?? [];
+  const at = shot.s;
+
+  // Bishesh scene
+  const lying = at === 115 || at === 196.9;
+  const marking = at === 126.4;
+  const putDown = at === 143.8;
+  const tea = at === 165.6;
+  const packing = at === 188.7;
+  const doorway = at === 307.1;
+  const ticketBuy = at === 432.4;
+  const ride = fx.includes('rickshaw');
+  const insert = tea ? undefined : shot.insert;
+
+  const people: Actor[] = shot.actors.map((a): Actor => {
+    if (marking && a.id === 'imran') return {...a, act: 'point', lookX: 1};
+    if (packing) return {...a, act: 'idle', x: 820};
+    return a;
+  });
+
   // 4.5s-er boro shot-e notun framing
   const parts = Math.ceil(len / 4.5), part = Math.min(parts - 1, Math.floor((local / len) * parts)), pl = len / parts;
   const pp = Easing.inOut(Easing.ease)(Math.min(1, Math.max(0, (local - part * pl) / pl)));
@@ -60,38 +80,59 @@ const ShotView = ({shot, end, t}: {shot: Shot; end: number; t: number}) => {
   const dz = shot.cam === 'push' ? 0.24 : 0.07;
   const bump = part % 2 ? 1.13 : 1;
   const z = (zFrom + dz * pp) * bump;
-  const people = shot.actors;
   const cx = shot.focus ?? (people.length ? people.reduce((s, p) => s + (p.to ?? p.x), 0) / people.length : 960);
-  const camX = shot.cam === 'pan' ? interpolate(local, [0, len], [760, 1160], clamp) : shot.cam === 'wide' ? 960 : cx;
-  const camY = shot.cam === 'close' ? 860 : shot.cam === 'push' ? interpolate(pp, [0, 1], [1040, 920]) : wide ? 1060 : 1040;
+  let camX = shot.cam === 'pan' ? interpolate(local, [0, len], [760, 1160], clamp) : shot.cam === 'wide' ? 960 : cx;
+  let camY = shot.cam === 'close' ? 860 : shot.cam === 'push' ? interpolate(pp, [0, 1], [1040, 920]) : wide ? 1060 : 1040;
   // reel-e duijon thakle zoom kom, jate keu kata na pore
-  const fit = !wide && people.length > 1 ? Math.min(z, 1080 / (Math.abs((people[0].to ?? people[0].x) - (people[1].to ?? people[1].x)) + 380)) : z;
+  let zoom = !wide && people.length > 1 ? Math.min(z, 1080 / (Math.abs((people[0].to ?? people[0].x) - (people[1].to ?? people[1].x)) + 380)) : z;
+  if (tea) { camX = 960; camY = 1030; zoom = 1.04 + 0.08 * pp; }
+  if (ride) { camX = 940; camY = 1060; zoom = (wide ? 1.05 : 1) + 0.06 * pp; }
+  if (marking) { camX = wide ? 1060 : 1120; zoom = wide ? 1.14 : 1; }
   const hand = Math.sin(t * 0.9) * 4;
   const insertSize = wide ? 920 : 1040;
+  const lampX = people.length > 1 ? 1430 : wide ? 1330 : 1230;
+  const lampOn = fx.includes('lamp');
 
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} width="100%" height="100%" style={fx.includes('sepia') ? {filter: 'sepia(0.85) contrast(0.95)'} : undefined}>
-      <g transform={`translate(${width / 2 + hand} ${height / 2}) scale(${fit}) translate(${-camX} ${-camY})`} style={shot.insert ? {filter: 'blur(14px) brightness(0.5)'} : undefined}>
-        <Background kind={shot.bg} t={t} />
+    <svg viewBox={`0 0 ${width} ${height}`} width="100%" height="100%" style={fx.includes('sepia') || tea ? {filter: 'sepia(0.85) contrast(0.95)'} : undefined}>
+      <g transform={`translate(${width / 2 + hand} ${height / 2}) scale(${zoom}) translate(${-camX} ${-camY})`} style={insert ? {filter: 'blur(14px) brightness(0.5)'} : undefined}>
+        {tea ? <TeaStall t={t} /> : <Background kind={shot.bg} t={t} />}
+        {(shot.bg === 'street' || shot.bg === 'gate') && <Drivers t={t} />}
+        {doorway && <Doorway x={1250} />}
+        {(lampOn || fx.includes('lampOff')) && !fx.includes('table') && !doorway && <StandLamp x={lampX} on={lampOn} />}
+        {marking && <Poster />}
         {fx.includes('bus') && <Bus x={1050 + local * 330} y={1380} s={0.9} />}
-        {fx.includes('rickshaw') && <Rickshaw x={800} y={1500} t={t} s={1.5} />}
-        {people.map((a, i) => <ActorView key={a.id + i} a={a} t={t} local={local} len={len} n={people.length} silhouette={fx.includes('silhouette')} />)}
+        {ride && <RickshawRide t={t} open={mouth('puller', t).open} />}
+        {lying && <Sleeper t={t} phone={at === 115} />}
+        {!ride && !lying && people.map((a, i) => <ActorView key={a.id + i} a={a} t={t} local={local} len={len} n={people.length} silhouette={fx.includes('silhouette')} />)}
+        {marking && <Marker x={1375} y={1020} rot={40 + Math.sin(t * 8) * 12} />}
         {fx.includes('busIn') && <Bus x={interpolate(local, [0, len * 0.8], [2200, 1270], {...clamp, easing: Easing.out(Easing.ease)})} y={1440} />}
-        {fx.includes('rickshaw') && <path d="M600 1330 Q720 1300 845 1330 L825 1425 H620 Z" fill={C.red} stroke={C.line} strokeWidth={6} />}
+        {ticketBuy && local > len * 0.35 && <Conductor t={t} viseme="rest" />}
+        {putDown && (
+          <g>
+            <rect x={1250} y={1220} width={240} height={34} rx={8} fill={C.woodLight} stroke={C.line} strokeWidth={6} />
+            <path d="M1270 1254 V1440 M1470 1254 V1440" stroke={C.wood} strokeWidth={24} />
+            <Marker x={1340} y={interpolate(local, [0, 1], [1050, 1205], clamp)} rot={interpolate(local, [0, 1], [0, 90], clamp)} />
+          </g>
+        )}
         {fx.includes('table') && (
           <g stroke={C.line} strokeWidth={6} transform={people.some((p) => p.act === 'draw') ? 'translate(0 105)' : undefined}>
             <rect x={520} y={1215} width={880} height={52} rx={14} fill={C.woodLight} />
             {[560, 1330].map((x) => <rect key={x} x={x} y={1267} width={34} height={220} fill={C.wood} />)}
-            <path d="M1330 1215 V1120 L1285 1080" fill="none" strokeWidth={14} /><path d="M1215 1105 L1275 1040 L1325 1095 Z" fill={C.green} />
-            <rect x={590} y={1155} width={90} height={60} rx={10} fill={C.steel} /><rect x={590} y={1108} width={90} height={47} rx={10} fill={C.steel} />
+            <ellipse cx={1320} cy={1212} rx={48} ry={14} fill={C.metalDark} />
+            <path d="M1320 1205 V1095" fill="none" strokeWidth={18} />
+            <path d="M1240 1110 L1275 1005 H1365 L1400 1110 Z" fill={C.amber} />
+            <rect x={590} y={1155} width={90} height={60} rx={10} fill={C.steel} />
+            <rect x={590} y={1108} width={90} height={47} rx={10} fill={C.steel} />
           </g>
         )}
-        {fx.includes('lamp') && <g style={{mixBlendMode: 'screen'}}><Glow x={1260} y={1100} rad={620} col={C.amber} o={0.55} /></g>}
-        {fx.includes('lampOff') && <rect x={-300} y={-300} width={2520} height={2520} fill={C.nightTop} opacity={0.48} />}
+        {packing && <BookIntoBag p={(local - 0.4) / 1.6} />}
+        {lampOn && <g style={{mixBlendMode: 'screen'}}><Glow x={fx.includes('table') ? 1320 : lampX} y={1080} rad={600} col={C.amber} o={0.5} /></g>}
+        {fx.includes('lampOff') && <rect x={-300} y={-300} width={2520} height={2520} fill={C.nightTop} opacity={0.42} />}
       </g>
-      {shot.insert && (
+      {insert && (
         <g transform={`translate(${width / 2} ${height * (wide ? 0.45 : 0.44)}) scale(${(insertSize / 1000) * (0.92 + 0.1 * interpolate(local, [0, len], [0, 1], clamp))}) translate(-500 -500)`}>
-          <InsertArt kind={shot.insert} p={local / Math.min(len, 6)} t={t} />
+          <InsertArt kind={insert} p={local / Math.min(len, 6)} t={t} />
         </g>
       )}
       {fx.includes('rain') && <Rain t={t} w={width} h={height} />}

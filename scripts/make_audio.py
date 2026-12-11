@@ -1,4 +1,4 @@
-"""Voice + public/sfx -> public/mix/<id>.wav  (-14.6 LUFS, stereo)"""
+﻿"""Voice + public/sfx -> public/mix/<id>.wav  (-14.6 LUFS, stereo)"""
 import json, os, re, subprocess, wave
 import numpy as np
 
@@ -46,6 +46,7 @@ def load(name):
 names = ['music-sad', 'music-hope', 'music-emotional', 'rain', 'machine', 'horn', 'bus',
          'bell', 'paper', 'shutter', 'clock', 'birds', 'crickets']
 S = {n: load(n) for n in names}
+if S['machine'] is not None: S['machine'] = S['machine'] * 0.35
 
 def put(buf, t, x, gain, fade):
     i = int(t * SR)
