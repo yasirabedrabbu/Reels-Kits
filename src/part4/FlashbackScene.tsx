@@ -1,7 +1,7 @@
 import {AbsoluteFill, Easing, interpolate, random} from 'remotion';
 import {Character} from '../Character';
 import {C, cast} from '../theme';
-import {GlassDrops, H, inOut, outCubic, P4, RainStreaks, ramp, W} from './common';
+import {GlassDrops, H, inOut, outCubic, P4, RainStreaks, ramp, Sparkle, W} from './common';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const l = {stroke: C.line, strokeWidth: 9, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
@@ -71,6 +71,37 @@ const ShotDoorway = ({t}: {t: number}) => {
       <path d="M930 520 h34 M930 760 h34" stroke="#4a2d1b" strokeWidth={7} />
       {/* alo-r halo */}
       <ellipse cx={772} cy={780} rx={520} ry={620} fill="url(#fbDoorGlow)" />
+
+      {/* deyal-e kete rakha gonya-dag: "আমি গুনে রেখেছি" (17.0-18.14) */}
+      {(() => {
+        const marks = [17.04, 17.22, 17.4, 17.58, 17.76];
+        const fade = ramp(t, 17.0, 17.2) * (1 - ramp(t, 18.3, 18.62));
+        return (
+          <g opacity={fade}>
+            {marks.map((mt, i) => {
+              const p = ramp(t, mt, mt + 0.1, 0, 1, outCubic);
+              const x = 176 + i * 38;
+              return (
+                <g key={i} opacity={p}>
+                  <path d={`M${x} 792 L${x + 8} 700`} stroke="#4a3222" strokeWidth={12} strokeLinecap="round" />
+                  <path d={`M${x - 2} 790 L${x + 6} 702`} stroke="#ffe2a8" strokeWidth={4} strokeLinecap="round" opacity={0.55} />
+                  {p < 1 && <circle cx={x + 7} cy={700} r={10 * (1 - p)} fill="#ffe08a" opacity={0.6} />}
+                </g>
+              );
+            })}
+            {/* panch-tar upor tirchha dag */}
+            {(() => {
+              const p = ramp(t, 17.9, 18.04, 0, 1, outCubic);
+              return p > 0.01 ? (
+                <g>
+                  <path d="M166 776 L364 718" stroke="#4a3222" strokeWidth={13} strokeLinecap="round" strokeDasharray="220" strokeDashoffset={220 * (1 - p)} />
+                  <Sparkle x={364} y={716} r={16 * p} o={0.9 * (1 - ramp(t, 18.14, 18.5))} />
+                </g>
+              ) : null;
+            })()}
+          </g>
+        );
+      })()}
 
       {/* floor / veranda */}
       <rect x={0} y={1212} width={W} height={H - 1212} fill="url(#fbFloor)" />
@@ -158,8 +189,12 @@ const ShotMud = ({t}: {t: number}) => {
   const landA = ph < 0.5 ? 0 : Math.max(0, 1 - (ph - 0.5) * 5);   // splash right after left foot lands
   const landB = ph >= 0.5 ? Math.max(0, 1 - (ph - 0.5) * 5) : Math.max(0, 1 - ph * 5); // right foot landed at end of previous cycle
 
-  // choto Rafi chhata chara hidche
-  const childX = 700 - 180 * ramp(t, 18.62, 21.35, 0, 1, (x) => x);
+  // choto Rafi chhata chara hidden, bari-r dike (bam dike) firche
+  const childX = 720 - 330 * ramp(t, 18.62, 21.45, 0, 1, Easing.inOut(Easing.quad));
+  // "বৃষ্টিতে ভিজে" (19.6-20.64): brishti aro jore
+  const heavy = ramp(t, 19.55, 19.85, 0, 1, inOut) * (1 - ramp(t, 20.62, 20.98, 0, 1, inOut));
+  // "বাড়ি ফিরেছিস" (20.64-21.68): bari-r alo jole uthe
+  const home = ramp(t, 20.5, 20.92, 0, 1, outCubic);
 
   return (
     <g>
@@ -179,18 +214,58 @@ const ShotMud = ({t}: {t: number}) => {
           <stop offset="0" stopColor="#fff0cc" stopOpacity={0.55} />
           <stop offset="1" stopColor="#fff0cc" stopOpacity={0} />
         </radialGradient>
+        <radialGradient id="fbMudHome" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#ffe2a0" stopOpacity={0.6} />
+          <stop offset="0.5" stopColor="#ffc46a" stopOpacity={0.22} />
+          <stop offset="1" stopColor="#ffc46a" stopOpacity={0} />
+        </radialGradient>
       </defs>
 
       {/* kasa + kuyasha */}
       <rect width={W} height={720} fill="url(#fbMist)" />
       <ellipse cx={840} cy={300} rx={520} ry={330} fill="url(#fbMudSun)" />
       {/* durer kuthi + gaach (kuyashay dhaka) */}
-      {[[120, 560, 150], [900, 540, 180]].map(([x, y, w], i) => (
+      {[[900, 540, 180]].map(([x, y, w], i) => (
         <g key={i} opacity={0.55} fill="#6a5c4c">
           <path d={`M${x - w * 0.62} ${y} L${x} ${y - 100} L${x + w * 0.62} ${y} Z`} />
           <rect x={x - w * 0.46} y={y} width={w * 0.92} height={110} />
         </g>
       ))}
+      {/* bam dike nijer bari — "বাড়ি ফিরেছিস" (20.64-21.68) */}
+      <g opacity={0.5 + 0.45 * home}>
+        <rect x={60} y={606} width={210} height={130} fill="#6d5a48" />
+        <path d="M38 612 L165 520 L292 612 Z" fill="#4e6a5a" stroke="#3d5145" strokeWidth={8} strokeLinejoin="round" />
+        <path d="M58 616 H272 M88 606 L165 540 L242 606" stroke="#3d5145" strokeWidth={5} fill="none" opacity={0.7} />
+        {/* dorja + janala */}
+        <rect x={148} y={652} width={44} height={84} rx={4} fill={home > 0.01 ? '#ffd98a' : '#3c2f26'} opacity={0.55 + 0.45 * home} />
+        <rect x={86} y={644} width={38} height={34} rx={3} fill={home > 0.01 ? '#ffe2a0' : '#3c2f26'} opacity={0.5 + 0.5 * home} />
+        <rect x={210} y={644} width={38} height={34} rx={3} fill={home > 0.01 ? '#ffe2a0' : '#3c2f26'} opacity={0.5 + 0.5 * home} />
+        {home > 0.01 && (
+          <g opacity={home}>
+            <ellipse cx={170} cy={700} rx={230} ry={160} fill="url(#fbMudHome)" />
+            <path d="M170 736 Q190 830 240 1010 L420 1020 Q270 860 190 730 Z" fill="#ffd98a" opacity={0.18} />
+          </g>
+        )}
+      </g>
+      {/* calendar page-gulo ure jacche — "কত দিন" (18.77-19.39) */}
+      {[0, 1, 2].map((i) => {
+        const st = 18.78 + i * 0.2;
+        const p = ramp(t, st, st + 0.55, 0, 1, outCubic);
+        if (p <= 0.001 || p >= 1) return null;
+        const px = 360 + i * 150 + p * (120 + i * 30);
+        const py = 300 - i * 26 + Math.sin(p * Math.PI) * 70 - p * 60;
+        const flip = Math.cos(p * Math.PI * 2);
+        return (
+          <g key={i} opacity={Math.sin(p * Math.PI) * 0.95} transform={`translate(${px} ${py}) rotate(${(p - 0.5) * 26 + i * 8}) scale(${Math.max(0.12, Math.abs(flip))} 1)`}>
+            <rect x={-52} y={-56} width={104} height={118} rx={8} fill="#f4e8cc" stroke="#4a3524" strokeWidth={6} />
+            <rect x={-52} y={-56} width={104} height={32} rx={8} fill="#b9432f" stroke="#4a3524" strokeWidth={6} />
+            <circle cx={-26} cy={-58} r={6} fill="#3a2a1e" />
+            <circle cx={26} cy={-58} r={6} fill="#3a2a1e" />
+            <text x={0} y={20} textAnchor="middle" fontFamily="'Hind Siliguri', sans-serif" fontWeight={700} fontSize={40} fill="#4a3524">দিন</text>
+            <path d="M-30 40 H30" stroke="#b9432f" strokeWidth={5} strokeLinecap="round" opacity={0.6} />
+          </g>
+        );
+      })}
       {[[300, 590, 62], [420, 560, 48], [760, 560, 56], [1020, 590, 70]].map(([x, y, r], i) => (
         <g key={i} opacity={0.5}>
           <rect x={x - 7} y={y} width={14} height={130} fill="#5b4c3e" />
@@ -250,8 +325,9 @@ const ShotMud = ({t}: {t: number}) => {
         return <circle key={i} cx={470 + Math.cos(ang) * d * 1.2 + (i - 3) * 10} cy={1272 + Math.sin(ang) * d - (i % 3) * 8} r={7 - (i % 3)} fill="#e3f1f6" opacity={a * 0.9} />;
       })}
 
-      {/* brishti + glass drops */}
+      {/* brishti + glass drops ("বৃষ্টিতে ভিজে" somoy aro jore) */}
       <RainStreaks t={t} n={100} o={1} seed="fb-r2" speed={1.15} />
+      {heavy > 0.01 && <RainStreaks t={t} n={70} o={0.85 * heavy} seed="fb-r3" speed={1.35} />}
       <GlassDrops t={t} o={0.9} n={14} top={140} bot={1340} seed="fb-gd2" />
     </g>
   );

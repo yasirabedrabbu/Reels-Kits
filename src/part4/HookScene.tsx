@@ -62,11 +62,17 @@ export const HookScene = ({t}: {t: number}) => {
   const fx = interpolate(zoom, [1, 1.2], [540, 612]);
   const fy = interpolate(zoom, [1, 1.2], [880, 968]);
 
-  // Hat dhuke corner chhuye grip kore
+  // "আর তার নিচে একটা ভাঁজ করা চিরকুট" (2.81-5.21): corner highlight + hat dhuke grip kore tule ane
   const handIn = ramp(t, 3.85, 4.42, 0, 1, outCubic);
-  const grip = ramp(t, 4.55, 5.12, 0, 1, inOut);
+  const grip = ramp(t, 4.5, 5.05, 0, 1, inOut);
+  const lift = ramp(t, 4.62, 5.75, 0, 1, Easing.in(Easing.quad));
+  const liftY = lift * 240;
   const tremor = handIn * (1 - 0.55 * grip) * Math.sin(t * 38) * 1.8;
-  const cornerGlow = ramp(t, 2.75, 3.2) * (1 - ramp(t, 4.25, 4.95));
+  const cornerGlow = ramp(t, 2.78, 3.15) * (1 - ramp(t, 5.15, 5.7));
+  // "৪৭টা বাজের টিকিট" (0.72-2.16): ticket-gulor upor diye golden sweep
+  const sweep = ramp(t, 0.78, 2.2, 0, 1, Easing.inOut(Easing.quad));
+  const sweepX = 140 + 820 * sweep;
+  const ticketsGlow = ramp(t, 0.72, 0.95) * (1 - ramp(t, 2.2, 2.7));
 
   const out = 1 - ramp(t, 5.1, 5.98, 0, 1, inOut);
 
@@ -115,6 +121,11 @@ export const HookScene = ({t}: {t: number}) => {
             <stop offset="0.6" stopColor="#ffbf5e" stopOpacity={0.14} />
             <stop offset="1" stopColor="#ffbf5e" stopOpacity={0} />
           </linearGradient>
+          <linearGradient id="hkSweep" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#ffe08a" stopOpacity={0} />
+            <stop offset="0.5" stopColor="#fff3c8" stopOpacity={0.55} />
+            <stop offset="1" stopColor="#ffe08a" stopOpacity={0} />
+          </linearGradient>
           <clipPath id="hkClip">
             <rect x={0} y={608} width={W} height={H - 608} />
           </clipPath>
@@ -136,8 +147,14 @@ export const HookScene = ({t}: {t: number}) => {
               <rect x={130} y={710} width={820} height={626} rx={16} fill="url(#hkBedShade)" />
               {/* 47 tickets */}
               {TICKETS.map((k, i) => <Ticket key={i} k={k} />)}
-              {/* folded chirkut-er corner */}
-              <g transform="translate(806 1112) rotate(-13)">
+              {/* ticket sweep glow — "৪৭টা বাজের টিকিট" */}
+              {ticketsGlow > 0.01 && (
+                <g opacity={ticketsGlow} style={{mixBlendMode: 'screen'}}>
+                  <rect x={sweepX - 70} y={740} width={140} height={560} fill="url(#hkSweep)" opacity={0.5} />
+                </g>
+              )}
+              {/* folded chirkut-er corner — hat tule ane */}
+              <g transform={`translate(806 ${1112 - liftY}) rotate(${-13 - lift * 7})`}>
                 <rect x={-112} y={-88} width={224} height={176} rx={6} fill="#000" opacity={0.38} transform="translate(8 10)" />
                 <rect x={-112} y={-88} width={224} height={176} rx={6} fill="#f6ead0" stroke={C.line} strokeWidth={7} />
                 {/* folded flap (upor-er kon) */}
@@ -160,7 +177,7 @@ export const HookScene = ({t}: {t: number}) => {
                 return <circle key={i} cx={px} cy={py} r={3 + r('r') * 4} fill="#ffe6b0" opacity={Math.sin(p * Math.PI) * 0.6} />;
               })}
               {cornerGlow > 0.01 && (
-                <g opacity={cornerGlow}>
+                <g opacity={cornerGlow} transform={`translate(0 ${-liftY})`}>
                   <ellipse cx={806} cy={1112} rx={170} ry={140} fill="#ffd166" opacity={0.16} />
                   <ellipse cx={806} cy={1112} rx={126} ry={104} fill="none" stroke="#ffe08a" strokeWidth={5} opacity={0.55} strokeDasharray="18 16" />
                   <Sparkle x={916} y={1016} r={26 + 6 * Math.sin(t * 9)} />
@@ -202,8 +219,8 @@ export const HookScene = ({t}: {t: number}) => {
           {handIn > 0.001 && (
             <HandArt
               x={816}
-              y={1104 + (1 - handIn) * 660}
-              rot={-26}
+              y={1104 - liftY + (1 - handIn) * 660}
+              rot={-26 - lift * 7}
               s={0.62}
               grip={grip}
               tremor={tremor}
