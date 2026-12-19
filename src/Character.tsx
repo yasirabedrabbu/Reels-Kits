@@ -133,7 +133,6 @@ export const Character = ({look, t, seed, act, mood, viseme, open, face = 1, loo
         )}
         {look.outfit === 'home' && [-60, 0, 60].map((x) => <path key={x} d={`M${x} -270 L${x * 1.3} ${sitting ? -150 : -62}`} stroke={look.accent} strokeWidth={5} opacity={0.8} />)}
         {look.outfit === 'saree' && !sitting && <g><path d="M-124 -80 Q0 -55 124 -80" fill="none" stroke={look.accent} strokeWidth={20} />{[-40, -12, 16].map((x) => <path key={x} d={`M${x} -270 L${x - 14} -64`} fill="none" stroke={look.accent} strokeWidth={5} />)}</g>}
-        {act === 'chest' && <g transform="rotate(-7 0 -472)"><rect x={-52} y={-512} width={104} height={62} rx={6} fill={C.ticket} {...line} strokeWidth={4} /><path d="M-44 -478 H44" stroke={C.red} strokeWidth={7} /><path d="M-18 -496 h14 M10 -496 h14" stroke={C.blue} strokeWidth={4} /></g>}
         {arm(-1, hl)}
         <path d="M-94 -520 Q0 -560 94 -520 L100 -258 Q0 -236 -100 -258 Z" fill={f ? look.accent : look.top} {...line} />
         {look.outfit === 'saree' && (
@@ -148,6 +147,7 @@ export const Character = ({look, t, seed, act, mood, viseme, open, face = 1, loo
         {look.outfit === 'apron' && <g><path d="M-62 -440 H62 L84 -180 H-84 Z" fill={look.accent} {...line} /><path d="M-62 -440 L-36 -535 M62 -440 L36 -535" {...line} /><rect x={-40} y={-330} width={80} height={60} rx={8} fill="none" {...line} /><rect x={6} y={-362} width={14} height={50} rx={5} fill={C.red} {...line} strokeWidth={4} /></g>}
         {look.outfit === 'vest' && <path d="M-80 -530 Q-40 -470 10 -300 L-14 -255 L-66 -270 Q-20 -380 -96 -505 Z" fill={look.accent} {...line} />}
         {look.bag && <g><path d="M-70 -530 L105 -300" fill="none" stroke={look.accent} strokeWidth={22} /><rect x={68} y={-325} width={106} height={128} rx={22} fill={look.accent} {...line} /><path d="M68 -285 H174" stroke={C.metal} strokeWidth={6} /></g>}
+        {act === 'chest' && <g transform="rotate(-7 0 -472)"><rect x={-58} y={-518} width={116} height={68} rx={7} fill={C.ticket} {...line} strokeWidth={4} /><path d="M-48 -483 H48" stroke={C.red} strokeWidth={8} /><path d="M-22 -501 h16 M12 -501 h16" stroke={C.blue} strokeWidth={4} /></g>}
         {arm(1, hr)}
         <rect x={-29} y={-578} width={58} height={62} fill={look.skin} {...line} />
         <g transform={`translate(0 -690) rotate(${tilt})`}>

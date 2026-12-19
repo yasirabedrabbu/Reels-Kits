@@ -17,6 +17,7 @@ jobs:
           - {name: reel-1, id: reel-1, frames: ""}
           - {name: reel-2, id: reel-2, frames: ""}
           - {name: reel-3, id: reel-3, frames: ""}
+          - {name: part-4, id: part-4, frames: ""}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -51,13 +52,15 @@ jobs:
           path: parts
           merge-multiple: true
       - name: Make audio
-        run: python3 scripts/make_audio.py
+        run: |
+          python3 scripts/make_audio.py
+          python3 scripts/make_audio_part4.py
       - name: Join and add audio
         run: |
           mkdir -p out
           for i in 1 2 3 4; do echo "file '$PWD/parts/long-part$i.mp4'"; done > list.txt
           ffmpeg -v error -f concat -safe 0 -i list.txt -c copy parts/long.mp4
-          for v in long reel-1 reel-2 reel-3; do
+          for v in long reel-1 reel-2 reel-3 part-4; do
             ffmpeg -v error -i parts/$v.mp4 -i public/mix/$v.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k -ar 48000 -ac 2 -movflags +faststart -shortest out/$v.mp4
           done
       - name: Check output

@@ -15,6 +15,24 @@
     npm run audio
     npm run studio
 
+## Part 4: "রাফির গল্প | পর্ব ৪" (9:16, 1080x1920, 60fps, 36.68s)
+- Alada composition: `part-4` (age-r `long`, `reel-1..3`-e kono bodol nei).
+- GitHub Actions-e render korle `final-videos` artifact-e `part-4.mp4`-o pabe.
+- PC-te alada preview/render:
+      npm run audio:part4     # -> public/mix/part-4.wav
+      npx remotion studio src/index.ts
+- Shudhu Part 4 render (PC-te):
+      npx remotion render src/index.ts part-4 out/part-4.mp4 --codec=h264 --crf=18
+- Caption/word timing bodlate: `scripts/build_captions_part4.py` edit kore `python scripts/build_captions_part4.py` chalun
+  (eta `src/part4/captions.json` + `src/part4/envelope.json` notun kore banay).
+
+| Ki | File |
+|---|---|
+| Part 4-er scene-gulo (Hook, Note, Flashback, Oath, Outro) | src/part4/ |
+| Part 4-er caption timing | scripts/build_captions_part4.py -> src/part4/captions.json |
+| Part 4-er music/SFX/voice mix | scripts/make_audio_part4.py -> public/mix/part-4.wav |
+| Part 4-er voice | public/Voice For Part 4.mp3 |
+
 ## Ki kothay bodlaben
 | Ki | File |
 |---|---|
