@@ -4,7 +4,7 @@ import envelope from './envelope.json';
 import {Character, Viseme} from '../Character';
 import {Bus} from '../Scenery';
 import {C, cast} from '../theme';
-import {GlassDrops, H, hudText, inOut, outBack, outCubic, P4, ramp, RainStreaks, W} from './common';
+import {GlassDrops, H, hudText, inOut, outBack, outCubic, P4, ramp, RainStreaks, Sparkle, W} from './common';
 
 type Cap = {s: number; e: number; w: (string | number)[][]; style: string};
 const caps = captions as Cap[];
@@ -68,6 +68,8 @@ export const OathScene = ({t}: {t: number}) => {
   const busY = 1104 - 8 * busP;
   const busS = 0.15 + 0.07 * busP;
   const rainO = 1 - 0.75 * ramp(t, 25.4, 28.2, 0, 1, inOut);
+  // "কিন্তু তোমার স্বপ্নটা রয়ে গেছে" (27.58-29.2): deyal-er poribar-er chhobi-te sonali alo
+  const dream = ramp(t, 28.15, 28.7, 0, 1, outCubic) * (1 - ramp(t, 29.35, 29.9, 0, 1, inOut));
 
   // ---- HUD big text ----
   const hud1 = ramp(t, 30.72, 31.05, 0, 1, outBack) * (1 - ramp(t, 32.42, 32.85, 0, 1, inOut));
@@ -142,6 +144,15 @@ export const OathScene = ({t}: {t: number}) => {
               <circle cx={206} cy={622} r={19} fill="#b08a66" />
               <path d="M126 710 Q156 662 186 710 Z M186 710 Q206 674 232 710 Z" fill="#6a4e3a" />
             </g>
+            {dream > 0.01 && (
+              <g opacity={dream}>
+                <ellipse cx={181} cy={625} rx={210} ry={200} fill="url(#oathWarmHalo)" style={{mixBlendMode: 'screen'}} />
+                <rect x={96} y={520} width={170} height={210} rx={6} fill="none" stroke="#ffe08a" strokeWidth={9} />
+                <Sparkle x={262} y={526} r={20 + 4 * Math.sin(t * 9)} />
+                <Sparkle x={104} y={726} r={14} o={0.85} rot={18} />
+                <Sparkle x={250} y={736} r={10} o={0.8} />
+              </g>
+            )}
 
             {/* ---- window ---- */}
             <rect x={ROOM.winX - 26} y={ROOM.winY - 26} width={ROOM.winW + 52} height={ROOM.winH + 52} rx={10} fill="#3d2a20" stroke={C.line} strokeWidth={12} />

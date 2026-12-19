@@ -19,8 +19,8 @@ const LINES: NL[] = [
   {y: 530, size: 58, x: 160, words: [
     {t: 'আমাকে', s: 14.56}, {t: 'পুরো', s: 15.03, hi: 15.03}, {t: 'শহর', s: 15.34, hi: 15.34}, {t: 'ঘোরাস।', s: 15.65, hi: 15.65},
   ]},
-  {y: 658, size: 64, x: 160, words: [{t: 'আমি', s: 21.52}, {t: 'গুনে', s: 21.68, hi: 21.68}, {t: 'রেখেছি,', s: 21.84, hi: 21.84}]},
-  {y: 762, size: 58, x: 160, words: [
+  {y: 672, size: 64, x: 152, words: [{t: 'আমি', s: 21.52}, {t: 'গুনে', s: 21.68, hi: 21.68}, {t: 'রেখেছি,', s: 21.84, hi: 21.84}]},
+  {y: 780, size: 46, x: 150, words: [
     {t: 'কত', s: 21.98}, {t: 'দিন', s: 22.1}, {t: 'তুই', s: 22.18}, {t: 'বৃষ্টিতে', s: 22.26, hi: 22.26}, {t: 'ভিজে', s: 22.38, hi: 22.38}, {t: 'বাড়ি', s: 22.54}, {t: 'ফিরেছিস।', s: 22.68},
   ]},
 ];
@@ -54,7 +54,7 @@ const Paper = ({t, ghost}: {t: number; ghost: number}) => {
             return (
               <tspan
                 key={wi}
-                dx={wi > 0 ? 16 : 0}
+                dx={wi > 0 ? (line.size < 50 ? 9 : 14) : 0}
                 dy={(1 - p) * 9}
                 opacity={Math.max(p, ghost)}
                 fill={fill}
@@ -111,7 +111,7 @@ const CityPanel = ({t}: {t: number}) => {
   ];
   const pop = 0.9 + 0.1 * Math.min(1.15, inP);
   return (
-    <g opacity={Math.min(1, inP)} transform={`translate(540 1150) scale(${pop}) translate(-540 -1150)`}>
+    <g opacity={Math.min(1, inP)} transform={`translate(540 1106) scale(${pop}) translate(-540 -1150)`}>
       <defs>
         <clipPath id="cpClip"><rect x={72} y={1006} width={936} height={288} rx={22} /></clipPath>
       </defs>

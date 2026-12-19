@@ -113,7 +113,7 @@ const HookPop = ({t}: {t: number}) => {
           whiteSpace: 'nowrap',
         }}
       >
-        {words.map(([txt, st]) => {
+        {words.filter(([, st]) => t >= st).map(([txt, st]) => {
           const p = ramp(t, st, st + 0.22, 0, 1, outBack);
           const o = ramp(t, st, st + 0.1);
           return (

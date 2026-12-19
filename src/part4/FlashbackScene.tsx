@@ -312,17 +312,17 @@ const ShotMud = ({t}: {t: number}) => {
         </linearGradient>
       </defs>
 
-      {/* foreground: veja juto kadapath-e pesha porche */}
-      <ellipse cx={470} cy={1290} rx={330} ry={74} fill="#c7d4d6" opacity={0.3} />
-      <ellipse cx={470} cy={1290} rx={250 + landA * 60} ry={50 + landA * 12} fill="none" stroke="#f2f8f9" strokeWidth={6} opacity={0.5 * landA} />
-      <Shoe x={352} y={1262} s={0.92} rot={-12} lift={liftA} />
-      <Shoe x={600} y={1296} s={1.0} rot={9} lift={liftB} />
+      {/* foreground: veja juto kadapath-e pesha porche (caption-er upore) */}
+      <ellipse cx={470} cy={1188} rx={330} ry={70} fill="#c7d4d6" opacity={0.3} />
+      <ellipse cx={470} cy={1188} rx={250 + landA * 60} ry={50 + landA * 12} fill="none" stroke="#f2f8f9" strokeWidth={6} opacity={0.5 * landA} />
+      <Shoe x={352} y={1160} s={0.86} rot={-12} lift={liftA} />
+      <Shoe x={600} y={1192} s={0.93} rot={9} lift={liftB} />
       {/* splash droplets */}
       {[0, 1, 2, 3, 4, 5, 6].map((i) => {
         const a = landA > landB ? landA : landB;
         const ang = -Math.PI * (0.22 + i * 0.09);
         const d = (1 - a) * 110;
-        return <circle key={i} cx={470 + Math.cos(ang) * d * 1.2 + (i - 3) * 10} cy={1272 + Math.sin(ang) * d - (i % 3) * 8} r={7 - (i % 3)} fill="#e3f1f6" opacity={a * 0.9} />;
+        return <circle key={i} cx={470 + Math.cos(ang) * d * 1.2 + (i - 3) * 10} cy={1168 + Math.sin(ang) * d - (i % 3) * 8} r={7 - (i % 3)} fill="#e3f1f6" opacity={a * 0.9} />;
       })}
 
       {/* brishti + glass drops ("বৃষ্টিতে ভিজে" somoy aro jore) */}
