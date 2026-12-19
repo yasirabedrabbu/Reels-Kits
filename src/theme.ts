@@ -22,5 +22,8 @@ export const cast = {
   imran: {skin: '#c99468', hair: '#201410', top: '#2f8f5b', bottom: '#3a3f4a', accent: '#d8c9a3', outfit: 'apron'},
   puller: {skin: '#8f5b3c', hair: '#4a4440', top: '#e9e4d6', bottom: '#4c6a8f', accent: '#c4453a', outfit: 'vest', beard: '#b9b4ac'},
   client: {skin: '#b27a55', hair: '#1d130f', top: '#ece4cf', bottom: '#e8e8e4', accent: '#8a6a3a', outfit: 'panjabi', mustache: true},
+  // Part 4: flashback-er choto Rafi (school dress) ar kom boyosh-er Ma
+  rafiSchool: {skin: '#c8906a', hair: '#1b100d', top: '#f4f1ea', bottom: '#2c4a7c', accent: '#8a5a3a', outfit: 'shirt', bag: true},
+  salmaYoung: {skin: '#c28a62', hair: '#241712', top: '#b9775a', bottom: '#b9775a', accent: '#7c2f24', outfit: 'saree', female: true},
 } satisfies Record<string, Look>;
 export type CastId = keyof typeof cast;

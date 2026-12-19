@@ -1,6 +1,6 @@
 import {C, Look} from './theme';
 
-export type Act = 'idle' | 'walk' | 'run' | 'sit' | 'eat' | 'read' | 'draw' | 'phone' | 'fold' | 'work' | 'talk' | 'point' | 'think' | 'slump' | 'hide' | 'offer' | 'pedal' | 'wipe' | 'cheer' | 'sitTalk';
+export type Act = 'idle' | 'walk' | 'run' | 'sit' | 'eat' | 'read' | 'draw' | 'phone' | 'fold' | 'work' | 'talk' | 'point' | 'think' | 'slump' | 'hide' | 'offer' | 'pedal' | 'wipe' | 'cheer' | 'sitTalk' | 'chest' | 'pickup' | 'wipeFace' | 'resolve' | 'aanchal';
 export type Mood = 'neutral' | 'happy' | 'sad' | 'tired' | 'surprised';
 export type Viseme = 'rest' | 'A' | 'E' | 'O' | 'M' | 'half';
 
@@ -50,6 +50,16 @@ const hands = (act: Act, t: number): [V, V] => {
     case 'pedal': return [[-130, -370], [130, -370]];
     case 'wipe': return [[-35 + s(t * 7) * 12, -405], [35, -405]];
     case 'cheer': return [[-170, -640 + s(t * 7) * 18], [170, -640 - s(t * 7) * 18]];
+    // Part 4: buke ticket chepe dhora
+    case 'chest': return [[-24 + s(t * 2) * 3, -452 + s(t * 2) * 4], [36 + s(t * 2 + 1) * 3, -470 + s(t * 2 + 1) * 4]];
+    // table theke ticket tola (baam hat niche-name)
+    case 'pickup': return [[-245 + s(t * 4) * 8, -318 + s(t * 5) * 8], [130, -262 + s(t * 1.7 + 1) * 5]];
+    // chokh muchche
+    case 'wipeFace': return [[-125, -270 + s(t * 1.7) * 4], [46 + s(t * 7) * 44, -596 + s(t * 14) * 10]];
+    // shobol hoye daray
+    case 'resolve': return [[-138 + s(t * 1.7) * 4, -256], [138 + s(t * 1.7 + 1) * 4, -256]];
+    // aanchal diye chheler matha muchche (daan hat samne)
+    case 'aanchal': return [[-70, -440], [185 + s(t * 7) * 26, -395 + s(t * 7) * 14]];
     default: return [[-130, -262 + s(t * 1.7) * 5], [130, -262 + s(t * 1.7 + 1) * 5]];
   }
 };
@@ -73,7 +83,7 @@ export const Character = ({look, t, seed, act, mood, viseme, open, face = 1, loo
   const speed = act === 'run' ? 11 : 6;
   const bob = moving ? -Math.abs(Math.sin(t * speed)) * (act === 'run' ? 30 : 14) : Math.sin(t * 2.2 + seed) * 4;
   const drop = sitting ? 95 : 0;
-  const lean = act === 'run' ? 9 : act === 'slump' ? 5 : act === 'draw' ? 3 : 0;
+  const lean = act === 'run' ? 9 : act === 'slump' ? 5 : act === 'draw' ? 3 : act === 'resolve' ? -2 : 0;
   const blink = (t + seed * 0.71) % 3.6 < 0.13 ? 0.1 : mood === 'tired' ? 0.65 : 1;
   const down = ['read', 'draw', 'phone', 'fold', 'wipe', 'eat', 'slump', 'hide'].includes(act);
   const tilt = Math.sin(t * 1.3 + seed) * 2 + (down ? 4 : 0) + (viseme !== 'rest' ? Math.sin(t * 5) * 1.6 : 0) + (act === 'slump' ? 9 : 0);
@@ -123,6 +133,7 @@ export const Character = ({look, t, seed, act, mood, viseme, open, face = 1, loo
         )}
         {look.outfit === 'home' && [-60, 0, 60].map((x) => <path key={x} d={`M${x} -270 L${x * 1.3} ${sitting ? -150 : -62}`} stroke={look.accent} strokeWidth={5} opacity={0.8} />)}
         {look.outfit === 'saree' && !sitting && <g><path d="M-124 -80 Q0 -55 124 -80" fill="none" stroke={look.accent} strokeWidth={20} />{[-40, -12, 16].map((x) => <path key={x} d={`M${x} -270 L${x - 14} -64`} fill="none" stroke={look.accent} strokeWidth={5} />)}</g>}
+        {act === 'chest' && <g transform="rotate(-7 0 -472)"><rect x={-52} y={-512} width={104} height={62} rx={6} fill={C.ticket} {...line} strokeWidth={4} /><path d="M-44 -478 H44" stroke={C.red} strokeWidth={7} /><path d="M-18 -496 h14 M10 -496 h14" stroke={C.blue} strokeWidth={4} /></g>}
         {arm(-1, hl)}
         <path d="M-94 -520 Q0 -560 94 -520 L100 -258 Q0 -236 -100 -258 Z" fill={f ? look.accent : look.top} {...line} />
         {look.outfit === 'saree' && (
@@ -170,6 +181,8 @@ export const Character = ({look, t, seed, act, mood, viseme, open, face = 1, loo
         {act === 'draw' && <path d={`M${hr[0]} ${hr[1]} l34 -62`} stroke={C.red} strokeWidth={11} strokeLinecap="round" />}
         {act === 'phone' && <rect x={-32} y={-445} width={66} height={108} rx={12} fill={C.metalDark} {...line} />}
         {(act === 'fold' || act === 'offer') && <rect x={act === 'offer' ? hr[0] - 10 : -42} y={act === 'offer' ? hr[1] - 38 : -415} width={84} height={46} rx={4} fill={C.ticket} {...line} strokeWidth={4} />}
+        {act === 'pickup' && <rect x={hl[0] - 44} y={hl[1] - 26} width={88} height={52} rx={4} fill={C.ticket} {...line} strokeWidth={4} transform={`rotate(-12 ${hl[0]} ${hl[1]})`} />}
+        {act === 'wipeFace' && <path d={`M${hr[0] - 30} ${hr[1] + 14} q30 24 62 -4 l-6 26 q-26 16 -50 -4 Z`} fill={C.paper} {...line} strokeWidth={4} />}
         {act === 'wipe' && <g fill="none" stroke={C.metalDark} strokeWidth={7}><circle cx={-24} cy={-405} r={24} /><circle cx={30} cy={-405} r={24} /></g>}
         {act === 'eat' && <ellipse cx={-40} cy={-292} rx={72} ry={24} fill={C.steel} {...line} />}
         {act === 'work' && <rect x={-120} y={-336} width={240} height={30} rx={4} fill={C.paper} {...line} />}
