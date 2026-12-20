@@ -97,18 +97,18 @@ const WideStand = ({t}: {t: number}) => {
 
         {/* ---- bus stop sign pole (left) ---- */}
         <g>
-          <rect x={196} y={1020} width={14} height={330} fill="#263447" {...L} strokeWidth={7} />
-          <rect x={116} y={962} width={176} height={86} rx={14} fill="#2f7a52" {...L} strokeWidth={9} />
-          <text x={204} y={1019} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={44} fill="#fff3d0">
+          <rect x={436} y={1020} width={14} height={330} fill="#263447" {...L} strokeWidth={7} />
+          <rect x={356} y={962} width={176} height={86} rx={14} fill="#2f7a52" {...L} strokeWidth={9} />
+          <text x={444} y={1019} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={44} fill="#fff3d0">
             বাস স্ট্যান্ড
           </text>
-          <circle cx={203} cy={928} r={36} fill="#ffd166" {...L} strokeWidth={8} />
+          <circle cx={443} cy={928} r={36} fill="#ffd166" {...L} strokeWidth={8} />
           {/* bus icon on round sign */}
-          <rect x={181} y={912} width={44} height={26} rx={6} fill="#2e1d16" />
-          <rect x={187} y={917} width={12} height={9} rx={2} fill="#ffd166" />
-          <rect x={204} y={917} width={12} height={9} rx={2} fill="#ffd166" />
-          <circle cx={190} cy={940} r={5} fill="#2e1d16" />
-          <circle cx={216} cy={940} r={5} fill="#2e1d16" />
+          <rect x={421} y={912} width={44} height={26} rx={6} fill="#2e1d16" />
+          <rect x={427} y={917} width={12} height={9} rx={2} fill="#ffd166" />
+          <rect x={444} y={917} width={12} height={9} rx={2} fill="#ffd166" />
+          <circle cx={430} cy={940} r={5} fill="#2e1d16" />
+          <circle cx={456} cy={940} r={5} fill="#2e1d16" />
         </g>
 
         {/* ---- lamp post + pool of light ---- */}
@@ -400,7 +400,7 @@ export const HookScene = ({t}: {t: number}) => {
       {/* "কিন্তু রাফির জায়গা হলো না!" (4.10-5.52) - lal-shada, shake */}
       <PopWords
         t={t} words={[['কিন্তু', 4.08], ['রাফির', 4.42], ['জায়গা', 4.73], ['হলো', 5.05], ['না!', 5.2]]}
-        size={102} color={redWhite.color} stroke={redWhite.stroke} strokeW={14} top={288} end={6.2} shake={9} glow={redWhite.glow}
+        size={86} color={redWhite.color} stroke={redWhite.stroke} strokeW={13} top={296} end={6.2} gap={10} shake={9} glow={redWhite.glow}
       />
     </AbsoluteFill>
   );

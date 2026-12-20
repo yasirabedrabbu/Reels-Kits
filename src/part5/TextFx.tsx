@@ -67,6 +67,20 @@ export const SmallNote = ({t, text, from, to, top, color = '#fff7ea', bg = 'rgba
   );
 };
 
+// Choto thanda shada note (outro-r "হাতে ঘাম..." r moto)
+export const ColdNote = ({t, text, from, to, top, size = 48}: {t: number; text: string; from: number; to: number; top: number; size?: number}) => {
+  if (t < from || t > to) return null;
+  const o = ramp(t, from, from + 0.25) * (1 - ramp(t, to - 0.15, to, 0, 1));
+  const y = (1 - ramp(t, from, from + 0.3, 0, 1, outBack)) * 16;
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: top + y, display: 'flex', justifyContent: 'center', opacity: o}}>
+      <div style={{fontFamily: FONT, fontWeight: 600, fontSize: size, lineHeight: 1.2, color: '#e8f2ff', letterSpacing: 1, textShadow: '0 0 18px rgba(140,190,255,0.55), 0 4px 0 rgba(8,20,40,0.6)'}}>
+        {text}
+      </div>
+    </div>
+  );
+};
+
 export const redWhite = {color: '#ff4d3d', stroke: '#fff8ec', glow: 'rgba(255,60,40,0.75)'};
 export const coldWhite = {color: '#e6f0ff', stroke: '#16304f', glow: 'rgba(150,200,255,0.5)'};
 export const creamLine = {color: C.paper, stroke: P4.line, glow: 'rgba(255,205,110,0.55)'};
