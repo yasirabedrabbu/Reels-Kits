@@ -33,7 +33,9 @@ jobs:
           npx remotion render src/index.ts ${{ matrix.id }} out/${{ matrix.name }}.mp4 --codec=h264 --crf=18 --muted --props='{"withAudio":false}' $EXTRA
       - uses: actions/upload-artifact@v4
         with:
-          name: part-${{ matrix.name }}
+          # NOTE: this is the silent picture only (no audio). The final videos with
+          # sound are built by the "finish" job and uploaded as "final-videos-WITH-AUDIO".
+          name: picture-only-${{ matrix.name }}
           path: out/${{ matrix.name }}.mp4
           retention-days: 3
 
@@ -70,7 +72,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - uses: actions/download-artifact@v4
         with:
-          pattern: part-*
+          pattern: picture-only-*
           path: parts
           merge-multiple: true
       - name: Make audio
@@ -92,8 +94,11 @@ jobs:
             echo "== $f"
             ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,channels:format=duration -of compact "$f"
             ffmpeg -hide_banner -nostats -i "$f" -af ebur128=peak=true -f null - 2>&1 | grep -A12 "Summary:" | grep -E "I:|Peak:"
+            # fail loudly if audio stream is missing or completely silent
+            ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$f" | grep -q aac
+            ffmpeg -hide_banner -nostats -i "$f" -af volumedetect -f null - 2>&1 | grep "max_volume:" | awk '{v=$5+0; if (v <= -60) exit 1; print "audio ok, max_volume " v " dB"}'
           done
       - uses: actions/upload-artifact@v4
         with:
-          name: final-videos
+          name: final-videos-WITH-AUDIO
           path: out/*.mp4
