@@ -7,7 +7,7 @@
 4. Repo-te `.github/workflows/render.yml` ache kina dekhun. Na thakle: Add file > Create new file >
    nam likhun `.github/workflows/render.yml` > `render.yml.copy.txt`-er puro lekha paste > Commit.
 5. Actions tab > Render videos > Run workflow.
-6. Shob job sobuj hole niche Artifacts theke `final-videos` download korun.
+6. Shob job sobuj hole niche Artifacts theke **`final-videos-WITH-AUDIO`** download korun (eta-te sound soho final video thake). `picture-only-*` artifact gulo shudhu mute picture — tate kokhono sound thake na.
 
 ## PC-te preview (optional)
     npm ci
@@ -17,7 +17,7 @@
 
 ## Part 4: "রাফির গল্প | পর্ব ৪" (9:16, 1080x1920, 60fps, 36.68s)
 - Alada composition: `part-4` (age-r `long`, `reel-1..3`-e kono bodol nei).
-- GitHub Actions-e render korle `final-videos` artifact-e `part-4.mp4`-o pabe.
+- GitHub Actions-e render korle `final-videos-WITH-AUDIO` artifact-e `part-4.mp4`-o pabe.
 - PC-te alada preview/render:
       npm run audio:part4     # -> public/mix/part-4.wav
       npx remotion studio src/index.ts
@@ -36,7 +36,7 @@
 ## Part 5: "রাফির গল্প | পর্ব ৫: প্রথম বাস" (9:16, 1080x1920, 60fps, 50.05s)
 - Alada composition: `part-5` (age-r `long`, `reel-1..3`, `part-4`-e kono bodol nei).
 - Golpo: ভোরের বাস স্ট্যান্ড -> বাস ছেড়ে চলে যায়, রাফি হেঁটেই যায় (বুকে মায়ের টিকিট) -> ইমরানের খবর: প্রেসে ইন্টারভিউ -> দুজনে দৌড় -> INTERVIEW রুমের দরজা -> "চলবে... পর্ব ৬: ইন্টারভিউ"।
-- GitHub Actions-e render korle `final-videos` artifact-e `part-5.mp4` (audio soho) pabe.
+- GitHub Actions-e render korle `final-videos-WITH-AUDIO` artifact-e `part-5.mp4` (audio soho) pabe.
 - PC-te alada preview/render:
       npm run audio:part5:captions   # -> src/part5/captions.json + envelope.json
       npm run audio:part5            # -> public/mix/part-5.wav

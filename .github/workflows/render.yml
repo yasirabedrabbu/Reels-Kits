@@ -62,6 +62,7 @@ jobs:
 
   finish:
     needs: render
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -83,9 +84,12 @@ jobs:
       - name: Join and add audio
         run: |
           mkdir -p out
-          for i in 1 2 3 4; do echo "file '$PWD/parts/long-part$i.mp4'"; done > list.txt
-          ffmpeg -v error -f concat -safe 0 -i list.txt -c copy parts/long.mp4
+          if [ "$(ls parts/long-part*.mp4 2>/dev/null | wc -l)" -eq 4 ]; then
+            for i in 1 2 3 4; do echo "file '$PWD/parts/long-part$i.mp4'"; done > list.txt
+            ffmpeg -v error -f concat -safe 0 -i list.txt -c copy parts/long.mp4
+          fi
           for v in long reel-1 reel-2 reel-3 part-4 part-5; do
+            [ -f parts/$v.mp4 ] || { echo "::warning::$v render hoyni, skip"; continue; }
             ffmpeg -v error -i parts/$v.mp4 -i public/mix/$v.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k -ar 48000 -ac 2 -movflags +faststart -shortest out/$v.mp4
           done
       - name: Check output
