@@ -6,7 +6,7 @@
 3. "uploading an existing file" link-e click kore extract kora folder-er BHITORER shob file/folder drag korun, tarpor Commit.
 4. Repo-te `.github/workflows/render.yml` ache kina dekhun. Na thakle: Add file > Create new file >
    nam likhun `.github/workflows/render.yml` > `render.yml.copy.txt`-er puro lekha paste > Commit.
-5. Actions tab > Render videos > Run workflow.
+5. Actions tab > Render videos > Run workflow. **Dropdown theke bachun**: `all` (shob kichu) / `part-5` / `part-4` / `reel-1` / `reel-2` / `reel-3` / `long` / `thumbnails` — shudhu oi video (ba thumbnail) render hobe.
 6. Shob job sobuj hole niche Artifacts theke **`final-videos-WITH-AUDIO`** download korun (eta-te sound soho final video thake). `picture-only-*` artifact gulo shudhu mute picture — tate kokhono sound thake na.
 
 ## PC-te preview (optional)

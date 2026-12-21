@@ -1,11 +1,29 @@
 name: Render videos
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Ki render korbe? (all = shob kichu)"
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - part-5
+          - part-4
+          - reel-1
+          - reel-2
+          - reel-3
+          - long
+          - thumbnails
 
 jobs:
   render:
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    env:
+      TARGET: ${{ inputs.target || 'all' }}
     strategy:
       fail-fast: false
       matrix:
@@ -20,18 +38,31 @@ jobs:
           - {name: part-4, id: part-4, frames: ""}
           - {name: part-5, id: part-5, frames: ""}
     steps:
+      - name: Should render?
+        id: gate
+        run: |
+          if [ "$TARGET" = "all" ] || [ "$TARGET" = "${{ matrix.id }}" ] || { [ "$TARGET" = "long" ] && [ "${{ matrix.id }}" = "long" ]; }; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
+        if: steps.gate.outputs.run == 'true'
         with:
           node-version: 22
       - run: npm ci
+        if: steps.gate.outputs.run == 'true'
       - run: npm run check
+        if: steps.gate.outputs.run == 'true'
       - name: Render picture
+        if: steps.gate.outputs.run == 'true'
         run: |
           EXTRA=""
           if [ -n "${{ matrix.frames }}" ]; then EXTRA="--frames=${{ matrix.frames }}"; fi
           npx remotion render src/index.ts ${{ matrix.id }} out/${{ matrix.name }}.mp4 --codec=h264 --crf=18 --muted --props='{"withAudio":false}' $EXTRA
       - uses: actions/upload-artifact@v4
+        if: steps.gate.outputs.run == 'true'
         with:
           # NOTE: this is the silent picture only (no audio). The final videos with
           # sound are built by the "finish" job and uploaded as "final-videos-WITH-AUDIO".
@@ -41,6 +72,7 @@ jobs:
 
   thumbnails:
     name: thumbnails
+    if: ${{ (inputs.target || 'all') == 'all' || inputs.target == 'thumbnails' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -62,7 +94,7 @@ jobs:
 
   finish:
     needs: render
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && (inputs.target || 'all') != 'thumbnails' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
