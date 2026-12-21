@@ -6,7 +6,7 @@ on:
         description: 'কোনটা রেন্ডার হবে'
         type: choice
         default: all
-        options: [all, reel-1, reel-2, reel-3, part-4, part-5, long, thumbnails]
+        options: [all, reel-1, reel-2, reel-3, reel-4, reel-5, long, thumbnails]
 
 jobs:
   render:
@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: ${{ fromJSON(inputs.target == 'all' && '["reel-1","reel-2","reel-3","part-4","part-5"]' || format('["{0}"]', inputs.target)) }}
+        id: ${{ fromJSON(inputs.target == 'all' && '["reel-1","reel-2","reel-3","reel-4","reel-5"]' || format('["{0}"]', inputs.target)) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,11 +27,14 @@ jobs:
       - name: Make audio
         run: |
           case "${{ matrix.id }}" in
-            part-4) python3 scripts/make_audio_part4.py ;;
-            part-5) python3 scripts/make_audio_part5.py ;;
+            reel-4) python3 scripts/make_audio_reel4.py ;;
+            reel-5) python3 scripts/make_audio_reel5.py ;;
             *)      python3 scripts/make_audio.py ;;
           esac
       - run: npx remotion render src/index.ts ${{ matrix.id }} out/${{ matrix.id }}.mp4 --codec=h264 --crf=18
+      - name: Check audio
+        run: |
+          ffmpeg -hide_banner -nostats -i out/${{ matrix.id }}.mp4 -vn -af volumedetect -f null - 2>&1 | awk '/max_volume:/ {found=1; if ($5+0 <= -60) exit 1; print "audio ok: " $5 " dB"} END {if (!found) exit 1}'
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.id }}
