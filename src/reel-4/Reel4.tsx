@@ -13,7 +13,7 @@ import {OutroScene} from './OutroScene';
 import {C} from '../theme';
 import {inCubic, inOut, outBack, outCubic, P4, ramp} from './common';
 
-export type Part4Props = {withAudio?: boolean; audio?: string};
+export type Reel4Props = {withAudio?: boolean; audio?: string};
 
 type Cap = {s: number; e: number; w: (string | number)[][]; style: string; gold?: number[]};
 const caps = captions as Cap[];
@@ -138,11 +138,11 @@ const HookPop = ({t}: {t: number}) => {
   );
 };
 
-export const Part4 = ({withAudio = true, audio = 'mix/part-4.wav'}: Part4Props) => {
+export const Reel4 = ({withAudio = true, audio = 'mix/reel-4.wav'}: Reel4Props) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
-  const [handle] = useState(() => delayRender('part4-fonts'));
+  const [handle] = useState(() => delayRender('reel4-fonts'));
   useEffect(() => {
     Promise.all([
       document.fonts.load("700 60px 'Hind Siliguri'", 'আমি'),

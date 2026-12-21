@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react';
 import {AbsoluteFill, continueRender, delayRender} from 'remotion';
-import {HookScene} from '../part4/HookScene';
-import {P4, W} from '../part4/common';
+import {HookScene} from '../reel-4/HookScene';
+import {P4, W} from '../reel-4/common';
 import {NewsScene} from './NewsScene';
 
 const FONT = "'Hind Siliguri', sans-serif";

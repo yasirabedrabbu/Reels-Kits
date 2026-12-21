@@ -1,6 +1,6 @@
 import {AbsoluteFill, Easing, random} from 'remotion';
 import {C} from '../theme';
-import {FireflyLogo, H, HandArt, inOut, outBack, outCubic, P4, ramp, Sparkle, W} from '../part4/common';
+import {FireflyLogo, H, HandArt, inOut, outBack, outCubic, P4, ramp, Sparkle, W} from '../reel-4/common';
 import {p5font as FONT, p5line as L, TargetIcon} from './Scenery5';
 import {ColdNote} from './TextFx';
 

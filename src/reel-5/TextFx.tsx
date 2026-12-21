@@ -1,6 +1,6 @@
 import React from 'react';
 import {C} from '../theme';
-import {inOut, outBack, P4, ramp} from '../part4/common';
+import {inOut, outBack, P4, ramp} from '../reel-4/common';
 
 const FONT = "'Hind Siliguri', sans-serif";
 

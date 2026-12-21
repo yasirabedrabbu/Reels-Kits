@@ -1,5 +1,5 @@
-# Part 5: asol audio-r wave theke envelope + word-level captions banay
-# -> src/part5/envelope.json, src/part5/captions.json
+# Reel 5: asol audio-r wave theke envelope + word-level captions banay
+# -> src/reel-5/envelope.json, src/reel-5/captions.json
 #
 # Caption timing gulo audio-r speech segment dhore banaano (SRT-er time
 # approximate chhilo, tai wave dekhe phrase-level boundary thik kora hoyeche).
@@ -7,8 +7,8 @@ import json, os, subprocess
 import numpy as np
 
 SR = 16000
-AUDIO = 'public/Voice for Part 5.mp3'
-OUT = 'src/part5'
+AUDIO = 'public/voice/reel-5.mp3'
+OUT = 'src/reel-5'
 os.makedirs(OUT, exist_ok=True)
 
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', AUDIO, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],

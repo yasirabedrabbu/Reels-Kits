@@ -1,4 +1,4 @@
-"""Part 5: Voice for Part 5.mp3 + public/sfx -> public/mix/part-5.wav (-14.6 LUFS, stereo)
+"""Reel 5: Voice for Part 5.mp3 + public/sfx -> public/mix/reel-5.wav (-14.6 LUFS, stereo)
 
 Part 5-e SFX khub-i halka rakha hoyeche (voice + music pradhan):
   - music-hope: puro video (0-50s), 42-46s-e ektu chapa (tension)
@@ -16,8 +16,8 @@ MUSIC_VOL = 0.30    # background music
 # ================================================
 
 SR = 44100
-VOICE = 'public/Voice for Part 5.mp3'
-OUT = 'public/mix/part-5.wav'
+VOICE = 'public/voice/reel-5.mp3'
+OUT = 'public/mix/reel-5.wav'
 
 
 def pcm(p, af='anull'):
@@ -200,4 +200,4 @@ for _ in range(5):
         break
     gain += -14.6 - lufs
 os.remove(raw)
-print(f"part-5: {lufs} LUFS, peak {peak} dBFS, length {N / SR:.3f}s -> {OUT}")
+print(f"reel-5: {lufs} LUFS, peak {peak} dBFS, length {N / SR:.3f}s -> {OUT}")

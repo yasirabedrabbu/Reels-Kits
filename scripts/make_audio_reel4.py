@@ -1,4 +1,4 @@
-"""Part 4: Voice For Part 4.mp3 + public/sfx -> public/mix/part-4.wav (-14.6 LUFS, stereo)
+"""Reel 4: Voice For Part 4.mp3 + public/sfx -> public/mix/reel-4.wav (-14.6 LUFS, stereo)
 
 Shob sound design ek jaygay:
   - 0:00 drawer creak
@@ -19,8 +19,8 @@ MUSIC_VOL = 0.34    # background music
 # ================================================
 
 SR = 44100
-VOICE = 'public/Voice For Part 4.mp3'
-OUT = 'public/mix/part-4.wav'
+VOICE = 'public/voice/reel-4.mp3'
+OUT = 'public/mix/reel-4.wav'
 
 
 def pcm(p, af='anull'):
@@ -241,4 +241,4 @@ for _ in range(5):
         break
     gain += -14.6 - lufs
 os.remove(raw)
-print(f"part-4: {lufs} LUFS, peak {peak} dBFS, length {N / SR:.3f}s -> {OUT}")
+print(f"reel-4: {lufs} LUFS, peak {peak} dBFS, length {N / SR:.3f}s -> {OUT}")

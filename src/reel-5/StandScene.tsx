@@ -1,7 +1,7 @@
 import {AbsoluteFill, Easing, random} from 'remotion';
 import {Character} from '../Character';
 import {cast, C} from '../theme';
-import {DustMotes, H, HandArt, inOut, outBack, outCubic, P4, ramp, Sparkle, W} from '../part4/common';
+import {DustMotes, H, HandArt, inOut, outBack, outCubic, P4, ramp, Sparkle, W} from '../reel-4/common';
 import {BusSide5, DawnSky, FogBank, p5font as FONT, p5line as L} from './Scenery5';
 import {PopWords} from './TextFx';
 import {lipAt, speakerAt} from './lips';

@@ -1,6 +1,6 @@
 import {random} from 'remotion';
 import {C} from '../theme';
-import {H, P4, W} from '../part4/common';
+import {H, P4, W} from '../reel-4/common';
 
 const L = {stroke: C.line, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
 const FONT = "'Hind Siliguri', sans-serif";

@@ -8,9 +8,9 @@ import {StandScene} from './StandScene';
 import {NewsScene} from './NewsScene';
 import {OutroScene} from './OutroScene';
 import {C} from '../theme';
-import {inOut, outBack, P4, ramp} from '../part4/common';
+import {inOut, outBack, P4, ramp} from '../reel-4/common';
 
-export type Part5Props = {withAudio?: boolean; audio?: string};
+export type Reel5Props = {withAudio?: boolean; audio?: string};
 
 type Cap = {s: number; e: number; w: (string | number)[][]; style: string; gold?: number[]};
 const caps = captions as Cap[];
@@ -79,11 +79,11 @@ const Caption5 = ({t}: {t: number}) => {
   );
 };
 
-export const Part5 = ({withAudio = true, audio = 'mix/part-5.wav'}: Part5Props) => {
+export const Reel5 = ({withAudio = true, audio = 'mix/reel-5.wav'}: Reel5Props) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
-  const [handle] = useState(() => delayRender('part5-fonts'));
+  const [handle] = useState(() => delayRender('reel5-fonts'));
   useEffect(() => {
     Promise.all([document.fonts.load("700 60px 'Hind Siliguri'", 'আমি'), document.fonts.load("600 60px 'Hind Siliguri'", 'আমি')])
       .then(() => continueRender(handle))
