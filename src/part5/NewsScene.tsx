@@ -467,13 +467,13 @@ const FollowBehind = ({t}: {t: number}) => {
                 const ph = ((t - 38.02) * 1.8 + i * 0.2) % 1;
                 return (
                   <g key={i}>
-                    <circle cx={rx - 10 - ph * 150} cy={1600 + ph * 130} r={24 + ph * 80} fill="#f2d9a8" opacity={(1 - ph) * 0.45} style={{filter: 'blur(6px)'}} />
-                    <circle cx={ix + 20 - ph * 140} cy={1540 + ph * 130} r={22 + ph * 72} fill="#f2d9a8" opacity={(1 - ph) * 0.42} style={{filter: 'blur(6px)'}} />
+                    <circle cx={rx - 40 - ph * 190} cy={1840 + ph * 60} r={30 + ph * 96} fill="#f2d9a8" opacity={(1 - ph) * 0.45} style={{filter: 'blur(7px)'}} />
+                    <circle cx={ix + 20 - ph * 180} cy={1800 + ph * 60} r={26 + ph * 86} fill="#f2d9a8" opacity={(1 - ph) * 0.42} style={{filter: 'blur(7px)'}} />
                   </g>
                 );
               })}
-              <BackRunner x={ix} y={1510} s={0.6 - 0.04 * p} t={t} seed={1.7} shirt={cast.imranFriend.top} bottom={cast.imranFriend.bottom} bag={false} />
-              <BackRunner x={rx} y={1584} s={0.68 - 0.04 * p} t={t} seed={0} shirt={cast.rafi.top} bottom={cast.rafi.bottom} bag />
+              <BackRunner x={ix} y={1872} s={0.8 - 0.04 * p} t={t} seed={1.7} shirt={cast.imranFriend.top} bottom={cast.imranFriend.bottom} bag={false} />
+              <BackRunner x={rx} y={1902} s={0.88 - 0.04 * p} t={t} seed={0} shirt={cast.rafi.top} bottom={cast.rafi.bottom} bag />
             </g>
           );
         })()}

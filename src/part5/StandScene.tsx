@@ -189,11 +189,10 @@ const BusAtStand = ({t}: {t: number}) => {
   const zoom = 1 + 0.04 * push;
   const cond = ramp(t, 11.5, 11.9);
   const people = [
-    {x: 400, y: 1640, s: 1.5, col: '#8a5a4a', top: '#4a6a8a'},
-    {x: 478, y: 1602, s: 1.7, col: '#6a4a3a', top: '#7a5a3a'},
-    {x: 552, y: 1650, s: 1.48, col: '#8a6a4a', top: '#3a6a5a'},
-    {x: 618, y: 1612, s: 1.62, col: '#7a5a4a', top: '#6a4a6a'},
-    {x: 690, y: 1662, s: 1.42, col: '#6a4a3a', top: '#5a5a6a'},
+    {x: 405, y: 1560, s: 2.0, col: '#8a5a4a', top: '#4a6a8a'},
+    {x: 520, y: 1592, s: 2.15, col: '#6a4a3a', top: '#7a5a3a'},
+    {x: 640, y: 1556, s: 1.95, col: '#8a6a4a', top: '#3a6a5a'},
+    {x: 752, y: 1600, s: 1.85, col: '#7a5a4a', top: '#6a4a6a'},
   ];
   return (
     <AbsoluteFill style={{opacity: inO}}>
