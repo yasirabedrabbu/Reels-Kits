@@ -182,20 +182,65 @@ const StandBg = ({t, id, warm = 0.12, sunX = 260, sunY = 1090}: {t: number; id: 
   </g>
 );
 
-// ---- B: bus leaving with smoke, conductor hanging at the door ----
-const BusLeave = ({t}: {t: number}) => {
-  const inO = ramp(t, 9.2, 9.68, 0, 1, inOut);
-  const E = Easing.bezier(0.3, 0, 0.45, 1);
-  const p = ramp(t, 9.68, 15.9, 0, 1, E);
-  const camX = -44 * p;
-  const zoom = 1 + 0.05 * p;
-  const busXAt = (tt: number) => 742 - 520 * ramp(tt, 9.68, 15.9, 0, 1, E);
-  const busX = 742 - 520 * p;
-  const busY = 1420;
-  const busS = 0.9;
-  const cond = ramp(t, 11.55, 11.95) * (1 - ramp(t, 14.1, 14.42));
+// ---- B0: bus stand-e thamano, kintu bhora; manush dorjate dhakka dicche ----
+const BusAtStand = ({t}: {t: number}) => {
+  const inO = ramp(t, 9.66, 9.78);
+  const push = ramp(t, 9.66, 12.0, 0, 1, inOut);
+  const zoom = 1 + 0.04 * push;
+  const cond = ramp(t, 11.5, 11.9);
+  const people = [
+    {x: 400, y: 1640, s: 1.5, col: '#8a5a4a', top: '#4a6a8a'},
+    {x: 478, y: 1602, s: 1.7, col: '#6a4a3a', top: '#7a5a3a'},
+    {x: 552, y: 1650, s: 1.48, col: '#8a6a4a', top: '#3a6a5a'},
+    {x: 618, y: 1612, s: 1.62, col: '#7a5a4a', top: '#6a4a6a'},
+    {x: 690, y: 1662, s: 1.42, col: '#6a4a3a', top: '#5a5a6a'},
+  ];
   return (
     <AbsoluteFill style={{opacity: inO}}>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
+        <defs>
+          <radialGradient id="bs5Vig" cx="0.5" cy="0.45" r="0.72">
+            <stop offset="0.55" stopColor="#000" stopOpacity={0} />
+            <stop offset="1" stopColor="#000" stopOpacity={0.5} />
+          </radialGradient>
+        </defs>
+        <g transform={`translate(${W / 2} 900) scale(${zoom}) translate(${-W / 2} -900)`}>
+          <rect x={-500} y={-300} width={W + 1000} height={H + 600} fill="url(#bs5-sky)" />
+          <StandBg t={t} id="bs5" warm={0.16} sunX={300} sunY={1060} />
+          <FogBank t={t} y={1150} h={150} o={0.55} seed="bl5-fogB" n={6} speed={20} />
+          <BusSide5 x={742} y={1420} s={0.9} t={t} conductor={cond} tilt={0} />
+          {/* crowd pressing at the door: bus bhora, jayga nei */}
+          {people.map((p, i) => (
+            <g key={i} transform={`translate(${p.x + Math.sin(t * 2.4 + i) * 7} ${p.y + Math.sin(t * 3.2 + i * 1.7) * 6}) scale(${p.s}) rotate(${Math.sin(t * 2 + i) * 3})`}>
+              <path d="M-52 130 Q-56 20 0 14 Q56 20 52 130 Z" fill={p.top} stroke="#241a18" strokeWidth={8} />
+              <circle cx={0} cy={-30} r={44} fill={p.col} stroke="#241a18" strokeWidth={8} />
+              <path d="M-42 -52 Q0 -96 42 -52 Q30 -76 0 -80 Q-30 -76 -42 -52 Z" fill="#241a18" />
+              {/* raised hand pushing toward the door */}
+              {i % 2 === 0 && <path d={`M30 20 Q64 ${-16 + Math.sin(t * 6 + i) * 10} 58 -56`} fill="none" stroke={p.col} strokeWidth={22} strokeLinecap="round" />}
+            </g>
+          ))}
+          <FogBank t={t} y={1430} h={140} o={0.4} seed="bl5-fogF" n={5} speed={34} />
+        </g>
+        <rect width={W} height={H} fill="url(#bs5Vig)" />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+// ---- B: bus leaving with smoke, conductor hanging at the door ----
+const BusLeave = ({t}: {t: number}) => {
+  const E = Easing.bezier(0.3, 0, 0.45, 1);
+  // 12.0-12.9 paryanta bus stand-ei thake (conductor-er chitkar), tarpor beriye jay
+  const p = ramp(t, 12.9, 16.5, 0, 1, E);
+  const camX = -44 * p;
+  const zoom = 1.04 + 0.05 * p;
+  const busXAt = (tt: number) => 742 - 430 * ramp(tt, 12.9, 16.5, 0, 1, E);
+  const busX = 742 - 430 * p;
+  const busY = 1420;
+  const busS = 0.9;
+  const cond = 1 - ramp(t, 14.28, 14.46);
+  return (
+    <AbsoluteFill>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
         <defs>
           <radialGradient id="bl5Vig" cx="0.5" cy="0.45" r="0.72">
@@ -210,7 +255,7 @@ const BusLeave = ({t}: {t: number}) => {
 
           {/* exhaust smoke puffs behind the bus */}
           {Array.from({length: 14}, (_, i) => {
-            const ts = 9.7 + i * 0.34;
+            const ts = 12.3 + i * 0.3;
             const age = t - ts;
             if (age <= 0 || age >= 2.1) return null;
             const r = (k: string) => random(`bl5-sm${i}-${k}`);
@@ -232,7 +277,7 @@ const BusLeave = ({t}: {t: number}) => {
 
           {/* faint warm dust kicked up along the road */}
           {Array.from({length: 8}, (_, i) => {
-            const ts = 9.9 + i * 0.5;
+            const ts = 12.95 + i * 0.42;
             const age = t - ts;
             if (age <= 0 || age >= 1.8) return null;
             const px = busXAt(ts) + 320 * busS + age * 40;
@@ -609,7 +654,8 @@ export const StandScene = ({t}: {t: number}) => {
   return (
     <AbsoluteFill style={{backgroundColor: '#070504'}}>
       {t < 9.66 && <FlashbackNight t={t} />}
-      {t >= 9.66 && t < 14.46 && <BusLeave t={t} />}
+      {t >= 9.66 && t < 12.0 && <BusAtStand t={t} />}
+      {t >= 11.98 && t < 14.46 && <BusLeave t={t} />}
       {t >= 14.45 && t < 19.52 && <RafiClose t={t} />}
       {t >= 19.5 && t < 23.72 && <TicketClose t={t} />}
       {t >= 23.7 && <WalkTrack t={t} />}

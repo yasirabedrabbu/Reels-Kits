@@ -218,10 +218,10 @@ const ImranTalk = ({t}: {t: number}) => {
 
 // ---- N3: extreme close-up on Rafi's eyes (slow-motion) ----
 const EyesClose = ({t}: {t: number}) => {
-  const zoom = 1 + 0.075 * ramp(t, 36.0, 38.55, 0, 1, Easing.out(Easing.quad));
+  const zoom = 1 + 0.075 * ramp(t, 36.0, 36.95, 0, 1, Easing.out(Easing.quad));
   const widen = t < 37.15 ? 'surprised' : 'neutral';
-  const glint = ramp(t, 36.55, 37.6, 0, 1, outCubic);
-  const firm = ramp(t, 37.2, 38.2, 0, 1);
+  const glint = ramp(t, 36.45, 36.95, 0, 1, outCubic);
+  const firm = ramp(t, 36.6, 36.95, 0, 1);
   const tremble = Math.sin(t * 34) * 2.2 * (1 - firm);
   return (
     <AbsoluteFill style={{opacity: ramp(t, 36.0, 36.14)}}>
@@ -284,27 +284,23 @@ const EyesClose = ({t}: {t: number}) => {
 
 // ---- N4: low-angle legs + dust ----
 const LegsDust = ({t}: {t: number}) => {
-  const lt = ramp(t, 38.55, 39.55, 0, 1);
-  const drift = 110 * lt;
-  const step = (tt: number, off: number) => {
-    const ph = (tt * 2.2 + off) % 1;
-    return ph;
-  };
+  const lt = ramp(t, 36.95, 38.05, 0, 1);
+  const drift = 80 * lt + Math.sin(t * 26) * 3;
   const puffs = (seed: string, x0: number) =>
-    Array.from({length: 5}, (_, i) => {
-      const ph = ((t - 38.55) * 1.7 + i * 0.2 + (seed === 'a' ? 0 : 0.45)) % 1;
-      const px = x0 - 70 - ph * 260;
-      const py = 1840 - ph * 220;
-      const r = 26 + ph * 96;
-      return <circle key={i} cx={px} cy={py} r={r} fill="#f2d9a8" opacity={(1 - ph) * 0.5} style={{filter: 'blur(7px)'}} />;
+    Array.from({length: 6}, (_, i) => {
+      const ph = ((t - 36.95) * 1.9 + i * 0.17 + (seed === 'a' ? 0 : 0.42)) % 1;
+      const px = x0 - 60 - ph * 240;
+      const py = 1850 - ph * 150;
+      const r = 24 + ph * 84;
+      return <circle key={i} cx={px} cy={py} r={r} fill="#f2d9a8" opacity={(1 - ph) * 0.5} style={{filter: 'blur(8px)'}} />;
     });
   return (
-    <AbsoluteFill style={{opacity: ramp(t, 38.55, 38.66)}}>
+    <AbsoluteFill style={{opacity: ramp(t, 36.92, 37.04)}}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
         <defs>
           <linearGradient id="ld5Ground" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#8a7466" />
-            <stop offset="0.35" stopColor="#5c525e" />
+            <stop offset="0" stopColor="#a88a72" />
+            <stop offset="0.3" stopColor="#6a5c6a" />
             <stop offset="1" stopColor="#3a3344" />
           </linearGradient>
           <radialGradient id="ld5Flare" cx="0.5" cy="0.5" r="0.5">
@@ -316,42 +312,68 @@ const LegsDust = ({t}: {t: number}) => {
             <stop offset="0.55" stopColor="#000" stopOpacity={0} />
             <stop offset="1" stopColor="#000" stopOpacity={0.55} />
           </radialGradient>
-          <clipPath id="ld5Clip">
-            <rect x={0} y={1240} width={W} height={680} />
-          </clipPath>
         </defs>
-        {/* low horizon + big sky */}
-        <DawnSky id="ld5" t={t} warm={1} sunX={840} sunY={470} sunR={170} />
-        <circle cx={840} cy={470} r={420} fill="url(#ld5Flare)" style={{mixBlendMode: 'screen'}} />
-        {/* far speed lines */}
-        {Array.from({length: 12}, (_, i) => {
-          const yy = 1000 + (i % 5) * 44;
-          const xx = ((random(`ld5-sl${i}`) * 1400 - t * 900) % 1400 + 1400) % 1400 - 200;
-          return <path key={i} d={`M${xx} ${yy} h${120 + random(`ld5-len${i}`) * 140}`} stroke="#ffe9bd" strokeWidth={7} strokeLinecap="round" opacity={0.35} />;
-        })}
-        {/* ground */}
-        <rect x={0} y={1240} width={W} height={680} fill="url(#ld5Ground)" />
-        <path d="M0 1240 H1080" stroke="#ffe2a8" strokeWidth={10} opacity={0.6} />
-        <path d="M0 1500 H1080" stroke="#2c2836" strokeWidth={8} strokeDasharray="120 90" opacity={0.5} strokeDashoffset={t * 900} />
+        {/* golden sky + sun (camera nicher dike, tai horizon niche) */}
+        <DawnSky id="ld5" t={t} warm={1} sunX={840} sunY={400} sunR={165} />
+        <circle cx={840} cy={400} r={420} fill="url(#ld5Flare)" style={{mixBlendMode: 'screen'}} />
 
-        {/* only the legs (upper body clipped out) */}
-        <g clipPath="url(#ld5Clip)" style={{filter: 'blur(0.7px)'}}>
-          <g transform={`translate(${240 + drift} 1920) scale(2.5)`}>
-            <Character look={cast.rafi} t={t} seed={3} act="run" mood="neutral" viseme="rest" open={0} face={1} />
-          </g>
-          <g transform={`translate(${690 + drift + 30} 1900) scale(2.42)`}>
+        {/* horizon-er skyline / trees / pole / birds */}
+        <g opacity={0.85}>
+          {Array.from({length: 9}, (_, i) => {
+            const r = (k: string) => random(`ld5-bld${i}-${k}`);
+            const bw = 80 + r('w') * 110;
+            const bh = 90 + r('h') * 190;
+            const bx = i * 132 - 50 + r('x') * 30;
+            return (
+              <g key={i}>
+                <rect x={bx} y={1150 - bh} width={bw} height={bh} fill={i % 2 ? '#6a5566' : '#5c4c60'} />
+                {Array.from({length: 4}, (_, j) => (
+                  <rect key={j} x={bx + 14 + (j % 2) * (bw * 0.45)} y={1150 - bh + 18 + Math.floor(j / 2) * 34} width={bw * 0.2} height={16} fill="#ffe2a8" opacity={0.35} />
+                ))}
+              </g>
+            );
+          })}
+          {[70, 320, 1010].map((x, i) => (
+            <g key={x} transform={`translate(${x} 1150)`}>
+              <rect x={-9} y={-190} width={18} height={200} fill="#4a3d4a" />
+              <ellipse cx={0} cy={-210 - i * 12} rx={92} ry={84} fill="#5a4752" />
+              <ellipse cx={-52} cy={-165} rx={62} ry={52} fill="#66525c" />
+            </g>
+          ))}
+          {/* electric pole + wire */}
+          <rect x={1042} y={820} width={14} height={340} fill="#4a3d44" />
+          <rect x={1002} y={850} width={96} height={10} rx={4} fill="#4a3d44" />
+          <rect x={1012} y={884} width={76} height={9} rx={4} fill="#4a3d44" />
+          <path d="M1002 856 Q560 930 0 880 M1090 858 Q760 900 560 902" fill="none" stroke="#4a3d44" strokeWidth={4} opacity={0.7} />
+          {/* flying birds */}
+          {[140, 610, 680].map((x, i) => (
+            <path key={x} d={`M${x - 22} ${300 + i * 26} q11 -12 22 0 q11 -12 22 0`} fill="none" stroke="#5a4030" strokeWidth={5} strokeLinecap="round" opacity={0.6} />
+          ))}
+        </g>
+
+        {/* ground / road */}
+        <rect x={0} y={1148} width={W} height={772} fill="url(#ld5Ground)" />
+        <path d="M0 1148 H1080" stroke="#ffe2a8" strokeWidth={10} opacity={0.65} />
+        <path d="M0 1650 H1080" stroke="#2c2836" strokeWidth={10} strokeDasharray="150 110" opacity={0.45} strokeDashoffset={t * 1300} />
+        <ellipse cx={540} cy={1890} rx={520} ry={60} fill="#ffcf7a" opacity={0.18} style={{filter: 'blur(18px)'}} />
+
+        {/* donjon low-angle-e samne theke doura (puro body, matha frame-er upore) */}
+        <g style={{filter: 'blur(0.6px)'}}>
+          {puffs('b', 800 + drift + 120)}
+          {puffs('a', 205 + drift + 120)}
+          <g transform={`translate(${760 + drift + 20} 1858) scale(1.9)`}>
             <Character look={cast.imranFriend} t={t + 0.08} seed={8} act="run" mood="happy" viseme="rest" open={0} face={1} />
           </g>
-          {/* dust kicked up from feet */}
-          {puffs('a', 240 + drift + 80)}
-          {puffs('b', 720 + drift + 110)}
+          <g transform={`translate(${205 + drift} 1870) scale(1.98)`}>
+            <Character look={cast.rafi} t={t} seed={3} act="run" mood="neutral" viseme="rest" open={0} face={1} />
+          </g>
         </g>
 
         {/* speed lines foreground */}
-        {Array.from({length: 8}, (_, i) => {
-          const yy = 1300 + i * 80;
-          const xx = ((i * 190 - t * 1500) % 1400 + 1400) % 1400 - 200;
-          return <path key={i} d={`M${xx} ${yy} h${160 + (i % 3) * 80}`} stroke="#fff3d6" strokeWidth={6} strokeLinecap="round" opacity={0.3} />;
+        {Array.from({length: 10}, (_, i) => {
+          const yy = 1210 + i * 72;
+          const xx = ((i * 211 - t * 1700) % 1400 + 1400) % 1400 - 200;
+          return <path key={i} d={`M${xx} ${yy} h${160 + (i % 3) * 90}`} stroke="#fff3d6" strokeWidth={6} strokeLinecap="round" opacity={0.32} />;
         })}
         <rect width={W} height={H} fill="url(#ld5Vig)" />
         <rect width={W} height={H} fill="#ffb347" opacity={0.16} style={{mixBlendMode: 'soft-light'}} />
@@ -362,12 +384,12 @@ const LegsDust = ({t}: {t: number}) => {
 
 // ---- N5: follow from behind - press building ahead ----
 const FollowBehind = ({t}: {t: number}) => {
-  const p = ramp(t, 39.55, 40.85, 0, 1, Easing.in(Easing.quad));
+  const p = ramp(t, 38.03, 38.8, 0, 1, Easing.in(Easing.quad));
   const VX = 560;
   const VY = 900;
   const dash = (t * 1.25) % 1;
   return (
-    <AbsoluteFill style={{opacity: ramp(t, 39.55, 39.67)}}>
+    <AbsoluteFill style={{opacity: ramp(t, 38.02, 38.14)}}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
         <defs>
           <linearGradient id="fb5Road" x1="0" y1="0" x2="0" y2="1">
@@ -442,7 +464,7 @@ const FollowBehind = ({t}: {t: number}) => {
           return (
             <g>
               {Array.from({length: 5}, (_, i) => {
-                const ph = ((t - 39.55) * 1.8 + i * 0.2) % 1;
+                const ph = ((t - 38.02) * 1.8 + i * 0.2) % 1;
                 return (
                   <g key={i}>
                     <circle cx={rx - 10 - ph * 150} cy={1600 + ph * 130} r={24 + ph * 80} fill="#f2d9a8" opacity={(1 - ph) * 0.45} style={{filter: 'blur(6px)'}} />
@@ -473,9 +495,9 @@ const RunFace = ({t}: {t: number}) => {
   const lip = lipAt(t, 'rafi');
   const shx = Math.sin(t * 14) * 3.5;
   const shy = Math.sin(t * 28) * 3;
-  const zoom = 1.02 + 0.06 * ramp(t, 40.85, 42.2, 0, 1);
+  const zoom = 1.02 + 0.06 * ramp(t, 38.85, 42.2, 0, 1);
   return (
-    <AbsoluteFill style={{opacity: ramp(t, 40.85, 40.97)}}>
+    <AbsoluteFill style={{opacity: ramp(t, 38.78, 38.92)}}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
         <defs>
           <linearGradient id="rf5Bg" x1="0" y1="0" x2="0" y2="1">
@@ -554,10 +576,10 @@ export const NewsScene = ({t, showText = true}: {t: number; showText?: boolean})
     <AbsoluteFill style={{backgroundColor: '#070504'}}>
       {t < 31.42 && <ImranEntry t={t} />}
       {t >= 31.4 && t < 36.02 && <ImranTalk t={t} />}
-      {t >= 36.0 && t < 38.56 && <EyesClose t={t} />}
-      {t >= 38.55 && t < 39.56 && <LegsDust t={t} />}
-      {t >= 39.55 && t < 40.86 && <FollowBehind t={t} />}
-      {t >= 40.85 && <RunFace t={t} />}
+      {t >= 36.0 && t < 36.97 && <EyesClose t={t} />}
+      {t >= 36.92 && t < 38.06 && <LegsDust t={t} />}
+      {t >= 38.02 && t < 38.8 && <FollowBehind t={t} />}
+      {t >= 38.78 && <RunFace t={t} />}
 
       {/* "মা, দোয়া করো!" - doura-r puro shot jure sonali boro text (38.8-41.55) */}
       {showText && (

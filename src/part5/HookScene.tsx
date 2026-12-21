@@ -398,6 +398,10 @@ export const HookScene = ({t}: {t: number}) => {
       {/* "প্রথম বাস এসে গেছে..." (2.72-3.72) */}
       <PopWords t={t} words={[['প্রথম', 2.7], ['বাস', 3.04], ['এসে', 3.21], ['গেছে...', 3.38]]} size={98} color={P4.goldBright} stroke={P4.line} strokeW={14} top={276} end={4.42} shake={5} />
       {/* "কিন্তু রাফির জায়গা হলো না!" (4.10-5.52) - lal-shada, shake */}
+      {/* text-er pichone halka kalo gradient, jate lal text bus-er lal panel-er upor bhalo bhabe uthe */}
+      {t >= 4.04 && (
+        <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 520, background: 'linear-gradient(180deg, rgba(3,6,12,0.66) 0%, rgba(3,6,12,0.3) 55%, rgba(3,6,12,0) 100%)', opacity: ramp(t, 4.04, 4.28)}} />
+      )}
       <PopWords
         t={t} words={[['কিন্তু', 4.08], ['রাফির', 4.42], ['জায়গা', 4.73], ['হলো', 5.05], ['না!', 5.2]]}
         size={86} color={redWhite.color} stroke={redWhite.stroke} strokeW={13} top={296} end={6.2} gap={10} shake={9} glow={redWhite.glow}
