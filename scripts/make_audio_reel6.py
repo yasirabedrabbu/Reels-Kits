@@ -88,6 +88,16 @@ def synth(name):
     elif name == 'fan':            # loopable fan hum
         t = tt(4)
         x = smooth(rng.standard_normal(len(t)), 130) * 11 + 0.5 * np.sin(2 * np.pi * 98 * t) * (1 + 0.25 * np.sin(2 * np.pi * 2.7 * t)) + 0.3 * np.sin(2 * np.pi * 49 * t)
+    elif name == 'birds':          # bhorer pakhi (8s loop)
+        t = tt(8)
+        x = np.zeros_like(t)
+        for _ in range(20):
+            st = rng.uniform(0, 7.7)
+            d = rng.uniform(0.05, 0.11)
+            i = int(st * SR)
+            u = np.arange(int(d * SR)) / SR
+            f0 = rng.uniform(2700, 3900)
+            x[i:i + len(u)] += np.sin(2 * np.pi * (f0 * u + 8500 * u * u)) * np.sin(np.pi * u / d)
     elif name == 'breath':         # heavy exhale
         t = tt(0.55)
         nz = rng.standard_normal(len(t))
@@ -267,7 +277,7 @@ def load(name):
     return s
 
 
-S = {n_: load(n_) for n_ in ['music-sad', 'birds', 'fan', 'tick', 'tock', 'heartbeat', 'breath', 'sigh', 'thap', 'creak', 'chair',
+S = {n_: load(n_) for n_ in ['music-sad', 'birds', 'fan', 'tick', 'tock', 'heartbeat', 'breath', 'sigh', 'thap', 'creak', 'chair',  # noqa
                               'click', 'ring', 'scrape', 'paper', 'pen', 'flutter', 'whoosh', 'bass', 'glitch', 'sting',
                               'chime', 'shimmer', 'drone', 'fold', 'piano']}
 

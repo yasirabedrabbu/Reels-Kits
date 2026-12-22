@@ -6,7 +6,7 @@ on:
         description: 'কোনটা রেন্ডার হবে'
         type: choice
         default: all
-        options: [all, reel-1, reel-2, reel-3, reel-4, reel-5, long, thumbnails]
+        options: [all, reel-1, reel-2, reel-3, reel-4, reel-5, reel-6, long, thumbnails]
 
 jobs:
   render:
@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: ${{ fromJSON(inputs.target == 'all' && '["reel-1","reel-2","reel-3","reel-4","reel-5"]' || format('["{0}"]', inputs.target)) }}
+        id: ${{ fromJSON(inputs.target == 'all' && '["reel-1","reel-2","reel-3","reel-4","reel-5","reel-6"]' || format('["{0}"]', inputs.target)) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,6 +29,7 @@ jobs:
           case "${{ matrix.id }}" in
             reel-4) python3 scripts/make_audio_reel4.py ;;
             reel-5) python3 scripts/make_audio_reel5.py ;;
+            reel-6) python3 scripts/make_audio_reel6.py ;;
             *)      python3 scripts/make_audio.py ;;
           esac
       - run: npx remotion render src/index.ts ${{ matrix.id }} out/${{ matrix.id }}.mp4 --codec=h264 --crf=18
@@ -92,6 +93,7 @@ jobs:
       - run: npm ci
       - run: npx remotion still src/index.ts thumb-4 out/thumb-part-4.png
       - run: npx remotion still src/index.ts thumb-5 out/thumb-part-5.png
+      - run: npx remotion still src/index.ts thumb-6 out/thumb-reel-6.png
       - uses: actions/upload-artifact@v4
         with:
           name: thumbnails
