@@ -41,7 +41,7 @@ const SirQuestion = ({t}: {t: number}) => {
         <rect x={50} y={240} width={210} height={460} fill="#2c4563" />
       </g>
       <rect x={-400} y={0} width={W + 800} height={H} fill="url(#sq6-gold)" opacity={0.7} />
-      <g transform={`translate(${540 + shake} ${930 + shake * 0.5}) scale(${2.42 * push})`}>
+      <g transform={`translate(${540 + shake} ${840 + shake * 0.5}) scale(${2.42 * push})`}>
         <SirFace
           t={t} viseme={lip.viseme} open={lip.open}
           lookX={0.18} lookY={0.2} mood="trembling" browTilt={-10} browY={-6}
@@ -89,7 +89,7 @@ const RafiConfused = ({t}: {t: number}) => {
         <path d={`M${820 + rayShift} -120 L${1120 + rayShift} -120 L${420 - rayShift} 1920 L${-60 - rayShift} 1920 Z`} fill="url(#rq6-ray)" />
         <path d={`M${980 + rayShift * 0.6} -120 L${1160 + rayShift * 0.6} -120 L${720 - rayShift * 0.6} 1920 L${480 - rayShift * 0.6} 1920 Z`} fill="url(#rq6-ray)" opacity={0.6} />
       </g>
-      <g transform={`translate(540 ${900 + bob}) scale(${2.86 * push})`}>
+      <g transform={`translate(540 ${760 + bob}) scale(${2.86 * push})`}>
         <RafiFace
           t={t} viseme={lip.viseme} open={lip.open}
           lookX={-0.12} lookY={-0.05} mood="confused" browTilt={-7} browY={-6}

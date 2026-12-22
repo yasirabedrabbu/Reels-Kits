@@ -15,69 +15,70 @@ import {BigWords} from './OfficeScene';
 //   18.40-19.70 : sir's surprised face ("দুই মিনিটের আগেই।")
 // ============================================================
 
+// paper-local qy = top of each question block (screen y = qy, paper spans 296..1296)
 const QS = [
-  {y: 330, q: '১. বাংলা ভাষার আদি নিদর্শন কোনটি?', a: 'ক) চর্যাপদ', b: 'খ) শ্রীকৃষ্ণকীর্তন', c: 'গ) মেঘনাদবধ কাব্য', d: 'ঘ) অনুবাদ সাহিত্য', wrong: 'খ', right: 'ক'},
-  {y: 530, q: '২. ১৯৭১ সালের মহান মুক্তিযুদ্ধের সময়কাল?', a: 'ক) ২৬ মার্চ – ১৬ ডিসেম্বর', b: 'খ) ২৬ মার্চ – ১৫ ডিসেম্বর', c: 'গ) ২৫ মার্চ – ১৬ ডিসেম্বর', d: 'ঘ) ২৬ মার্চ – ১৪ ডিসেম্বর', wrong: 'খ', right: 'ক'},
-  {y: 730, q: '৩. "সোনার তরী" কাব্যগ্রন্থের রচয়িতা কে?', a: 'ক) কাজী নজরুল ইসলাম', b: 'খ) জীবনানন্দ দাশ', c: 'গ) রবীন্দ্রনাথ ঠাকুর', d: 'ঘ) জসীম উদ্দীন', wrong: 'ক', right: 'গ'},
-  {y: 930, q: '৪. সূর্য থেকে পৃথিবীর গড় দূরত্ব কত?', a: 'ক) ১৫ কোটি কিমি', b: 'খ) ১৪ কোটি কিমি', c: 'গ) ১৩ কোটি কিমি', d: 'ঘ) ১২ কোটি কিমি', wrong: 'খ', right: 'ক'},
+  {y: 548, q: '১. বাংলা ভাষার আদি নিদর্শন কোনটি?', a: 'ক) চর্যাপদ', b: 'খ) শ্রীকৃষ্ণকীর্তন', c: 'গ) মেঘনাদবধ কাব্য', d: 'ঘ) অনুবাদ সাহিত্য', wrong: 'খ', right: 'ক'},
+  {y: 720, q: '২. ১৯৭১ সালের মহান মুক্তিযুদ্ধের সময়কাল?', a: 'ক) ২৬ মার্চ – ১৬ ডিসেম্বর', b: 'খ) ২৬ মার্চ – ১৫ ডিসেম্বর', c: 'গ) ২৫ মার্চ – ১৬ ডিসেম্বর', d: 'ঘ) ২৬ মার্চ – ১৪ ডিসেম্বর', wrong: 'খ', right: 'ক'},
+  {y: 892, q: '৩. "সোনার তরী" কাব্যগ্রন্থের রচয়িতা কে?', a: 'ক) কাজী নজরুল ইসলাম', b: 'খ) জীবনানন্দ দাশ', c: 'গ) রবীন্দ্রনাথ ঠাকুর', d: 'ঘ) জসীম উদ্দীন', wrong: 'ক', right: 'গ'},
+  {y: 1064, q: '৪. সূর্য থেকে পৃথিবীর গড় দূরত্ব কত?', a: 'ক) ১৫ কোটি কিমি', b: 'খ) ১৪ কোটি কিমি', c: 'গ) ১৩ কোটি কিমি', d: 'ঘ) ১২ কোটি কিমি', wrong: 'খ', right: 'ক'},
 ];
 
-// red circles (paper local coords: 0..900 x 0..1140)
+// red circles around the 3 wrong answers (same coords as Paper text)
 const CIRCLES = [
-  {cx: 590, cy: 490, rx: 100, ry: 70, at: 14.6, zoomAt: 16.55, num: '১', flat: 16.76},
-  {cx: 160, cy: 690, rx: 104, ry: 70, at: 15.0, zoomAt: 17.2, num: '২', flat: 17.36},
-  {cx: 560, cy: 890, rx: 105, ry: 72, at: 15.4, zoomAt: 17.82, num: '৩', flat: 17.96},
+  {cx: 705, cy: 581, rx: 162, ry: 30, at: 14.6, zoomAt: 16.55, num: '১', flat: 16.76, side: -1},
+  {cx: 720, cy: 753, rx: 174, ry: 30, at: 15.0, zoomAt: 17.2, num: '২', flat: 17.36, side: -1},
+  {cx: 300, cy: 925, rx: 164, ry: 30, at: 15.4, zoomAt: 17.82, num: '৩', flat: 17.96, side: -1},
 ];
 
 const Paper = ({t, cx, cy, scale}: {t: number; cx: number; cy: number; scale: number}) => {
   return (
     <g transform={`translate(${cx} ${cy}) scale(${scale}) translate(${-cx} ${-cy})`}>
       {/* desk surface */}
-      <rect x={-600} y={-600} width={W + 1200} height={H + 1200} fill="#20344d" />
-      <path d="M-400 240 H1480 M-400 1740 H1480" stroke="#14263c" strokeWidth={8} opacity={0.55} />
+      <rect x={-900} y={-900} width={W + 1800} height={H + 1800} fill="#20344d" />
+      <path d="M-900 240 H1980 M-900 1740 H1980" stroke="#14263c" strokeWidth={8} opacity={0.55} />
       {/* desk light pool */}
-      <ellipse cx={540} cy={900} rx={700} ry={820} fill="#bfe0ff" opacity={0.1} style={{mixBlendMode: 'screen'}} />
+      <ellipse cx={540} cy={800} rx={700} ry={820} fill="#bfe0ff" opacity={0.1} style={{mixBlendMode: 'screen'}} />
       {/* answer sheet shadow */}
-      <rect x={86} y={366} width={912} height={1164} rx={14} fill="#050b14" opacity={0.5} />
+      <rect x={98} y={310} width={896} height={1000} rx={14} fill="#050b14" opacity={0.5} />
       {/* paper */}
-      <g transform="rotate(-1.6 540 930)">
-        <rect x={88} y={350} width={904} height={1150} rx={12} fill="#f3eedd" stroke="#7a6a4a" strokeWidth={8} />
-        <rect x={112} y={374} width={856} height={1102} rx={6} fill="none" stroke="#c9bb96" strokeWidth={3} />
-        <text x={540} y={452} textAnchor="middle" fontFamily={FONT6} fontWeight={700} fontSize={54} fill="#1f2c3c">দৈনিক প্রেস • নিয়োগ পরীক্ষা</text>
-        <text x={540} y={502} textAnchor="middle" fontFamily={FONT6} fontWeight={600} fontSize={32} fill="#5a5a52">পদের নাম: সহকারী সম্পাদক (লিখিত) • সময়: ২ মিনিট</text>
-        <path d="M150 528 H930" stroke="#8a7a5a" strokeWidth={4} strokeDasharray="12 10" opacity={0.7} />
-        <text x={170} y={598} fontFamily={FONT6} fontWeight={600} fontSize={32} fill="#3c3428">পরীক্ষার্থী: রাফি আহমেদ</text>
-        <text x={760} y={598} fontFamily={FONT6} fontWeight={700} fontSize={36} fill="#a8352b">নম্বর: ___ / ১০০</text>
+      <g transform="rotate(-1.6 540 800)">
+        <rect x={94} y={296} width={896} height={1000} rx={12} fill="#f3eedd" stroke="#7a6a4a" strokeWidth={8} />
+        <rect x={116} y={318} width={852} height={956} rx={6} fill="none" stroke="#c9bb96" strokeWidth={3} />
+        <text x={540} y={382} textAnchor="middle" fontFamily={FONT6} fontWeight={700} fontSize={48} fill="#1f2c3c">দৈনিক প্রেস • নিয়োগ পরীক্ষা</text>
+        <text x={540} y={426} textAnchor="middle" fontFamily={FONT6} fontWeight={600} fontSize={27} fill="#5a5a52">পদের নাম: সহকারী সম্পাদক (লিখিত) • সময়: ২ মিনিট</text>
+        <path d="M150 450 H934" stroke="#8a7a5a" strokeWidth={4} strokeDasharray="12 10" opacity={0.7} />
+        <text x={160} y={502} fontFamily={FONT6} fontWeight={600} fontSize={29} fill="#3c3428">পরীক্ষার্থী: রাফি আহমেদ</text>
+        <text x={938} y={502} textAnchor="end" fontFamily={FONT6} fontWeight={700} fontSize={31} fill="#a8352b">নম্বর: ___ / ১০০</text>
         {/* questions */}
         {QS.map((q, qi) => (
           <g key={qi}>
-            <text x={150} y={638 + q.y} fontFamily={FONT6} fontWeight={700} fontSize={33} fill="#1e2a3a">{q.q}</text>
+            <text x={150} y={q.y} fontFamily={FONT6} fontWeight={700} fontSize={31} fill="#1e2a3a">{q.q}</text>
             {[0, 1, 2, 3].map((oi) => {
               const opt = [q.a, q.b, q.c, q.d][oi];
-              const col = oi % 2 === 0 ? 150 : 590;
+              const col = oi % 2 === 0 ? 150 : 560;
               const row = Math.floor(oi / 2);
               return (
-                <text key={oi} x={col} y={684 + q.y + row * 40} fontFamily={FONT6} fontWeight={600} fontSize={29} fill="#37424e">{opt}</text>
+                <text key={oi} x={col} y={q.y + 42 + row * 37} fontFamily={FONT6} fontWeight={600} fontSize={27} fill="#37424e">{opt}</text>
               );
             })}
             {/* student marks: tick near chosen */}
-            <path d={`M810 ${q.y + 660} l14 16 l28 -34`} fill="none" stroke="#2a4a8a" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" opacity={0.8} />
+            <path d={`M900 ${q.y + 6} l10 13 l24 -28`} fill="none" stroke="#2a4a8a" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" opacity={0.8} />
           </g>
         ))}
         {/* rough margin note */}
-        <text x={170} y={1490} fontFamily={FONT6} fontWeight={600} fontSize={24} fill="#7a6a52">* সময় শেষ হওয়ার আগেই জমা দাও</text>
+        <text x={160} y={1262} fontFamily={FONT6} fontWeight={600} fontSize={24} fill="#7a6a52">* সময় শেষ হওয়ার আগেই জমা দাও</text>
         {/* red pen circles */}
         {CIRCLES.map((c, i) => {
           const p = ramp(t, c.at, c.at + 0.28, 0, 1, outCubic);
           if (p <= 0.001) return null;
           const k = p * 2.3;
           return (
-            <g key={i} transform={`rotate(-7 ${c.cx} ${c.cy})`}>
+            <g key={i} transform={`rotate(-2.5 ${c.cx} ${c.cy})`}>
               <ellipse cx={c.cx} cy={c.cy} rx={c.rx} ry={c.ry} fill="none" stroke="#c22f22" strokeWidth={13} strokeLinecap="round" pathLength={1} strokeDasharray={`${Math.min(1, k)} 1`} />
-              {k > 1 && <ellipse cx={c.cx + 6} cy={c.cy + 3} rx={c.rx - 6} ry={c.ry - 5} fill="none" stroke="#c22f22" strokeWidth={6} strokeLinecap="round" opacity={0.5 * ramp(t, c.at + 0.3, c.at + 0.5)} />}
+              {k > 1 && <ellipse cx={c.cx + 5} cy={c.cy + 3} rx={c.rx - 6} ry={c.ry - 5} fill="none" stroke="#c22f22" strokeWidth={6} strokeLinecap="round" opacity={0.5 * ramp(t, c.at + 0.3, c.at + 0.5)} />}
               {/* red cross near wrong answer */}
               {t > c.at + 0.2 && (
-                <g opacity={ramp(t, c.at + 0.2, c.at + 0.35)} transform={`translate(${c.cx + c.rx + 34} ${c.cy - 24})`}>
+                <g opacity={ramp(t, c.at + 0.2, c.at + 0.35)} transform={`translate(${c.cx + (c.rx + 30) * c.side} ${c.cy - 26})`}>
                   <path d="M-18 -18 L18 18 M18 -18 L-18 18" stroke="#c22f22" strokeWidth={11} strokeLinecap="round" />
                 </g>
               )}
@@ -125,10 +126,10 @@ const CountRing = ({t}: {t: number}) => {
 const PaperShot = ({t}: {t: number}) => {
   // zoom follows the three quick cuts
   const segs = [
-    {a: 14.0, b: 16.55, cx: 540, cy: 930, s: 1.06},
-    {a: 16.55, b: 17.2, cx: 88 + 590, cy: 350 + 490, s: 1.9},
-    {a: 17.2, b: 17.82, cx: 88 + 160, cy: 350 + 690, s: 1.9},
-    {a: 17.82, b: 18.4, cx: 88 + 560, cy: 350 + 890, s: 1.9},
+    {a: 14.0, b: 16.55, cx: 540, cy: 800, s: 1.06},
+    {a: 16.55, b: 17.2, cx: 705, cy: 581, s: 1.9},
+    {a: 17.2, b: 17.82, cx: 720, cy: 753, s: 1.9},
+    {a: 17.82, b: 18.4, cx: 300, cy: 925, s: 1.9},
   ];
   const seg = segs.find((x) => t >= x.a && t < x.b) ?? segs[0];
   const drift = seg.a === 14.0 ? 1.06 + 0.03 * ramp(t, 14.0, 16.55) : 1.9 + 0.06 * ramp(t, seg.a, seg.b);
@@ -137,28 +138,29 @@ const PaperShot = ({t}: {t: number}) => {
       <Paper t={t} cx={seg.cx} cy={seg.cy} scale={drift} />
       {/* red pen during first pass */}
       {t < 16.55 && t > 14.45 && (
-        <PenNib t={t} x={700 - 120 * Math.sin((t - 14.5) * 1.3)} y={1080 + 42 * Math.sin(t * 4.2)} rot={-32 + 8 * Math.sin(t * 5)} />
+        <PenNib t={t} x={720 - 150 * Math.sin((t - 14.5) * 1.2)} y={790 + 90 * Math.sin(t * 2.6)} rot={-32 + 8 * Math.sin(t * 5)} />
       )}
       {segs.slice(1).map((sg, i) => {
         if (t < sg.a || t >= sg.b) return null;
-        return <PenNib key={i} t={t} x={560} y={1140} rot={-48 + 10 * Math.sin(t * 12)} />;
+        const c = CIRCLES[i];
+        return <PenNib key={i} t={t} x={c.cx + 112} y={c.cy + 132} rot={-42 + 8 * Math.sin(t * 12)} />;
       })}
-      {/* countdown ring */}
-      <CountRing t={t} />
+      {/* countdown ring (HUD — hidden during zoom cuts) */}
+      {t < 16.55 && <CountRing t={t} />}
       {t < 16.55 && (
-        <BigWords t={t} words={[['২', 15.86, '#ffe08a'], ['মিনিট', 16.04, '#ffc93c']]} size={118} top={330} end={16.56} gap={16} />
+        <BigWords t={t} words={[['২', 15.86, '#ffe08a'], ['মিনিট', 16.04, '#ffc93c']]} size={118} top={150} end={16.56} gap={16} />
       )}
-      {/* big cut numbers */}
+      {/* big cut numbers (dark badge so it reads over paper) */}
       {segs.slice(1).map((sg, i) => {
         if (t < sg.a || t >= sg.b) return null;
         const c = CIRCLES[i];
         const p = ramp(t, sg.a, sg.a + 0.2, 0, 1, outBack);
-        const cyc = 350 + c.cy;
         return (
           <g key={i}>
             <rect width={W} height={H} fill="#fff8e8" opacity={0.85 * (1 - ramp(t, sg.a, sg.a + 0.16))} />
-            <g transform={`translate(540 ${cyc > 780 ? 1060 : 470}) scale(${0.6 + 0.4 * p})`}>
-              <text textAnchor="middle" fontFamily={FONT6} fontWeight={700} fontSize={230} fill="#ffd166" stroke={P4.line} strokeWidth={22} paintOrder="stroke" style={{filter: 'drop-shadow(0 0 26px rgba(255,90,50,0.7))'}}>
+            <g transform={`translate(540 1600) scale(${0.5 + 0.5 * p})`}>
+              <circle r={124} fill="#0d1c30" stroke="#ffd166" strokeWidth={14} opacity={0.97} />
+              <text y={24} textAnchor="middle" fontFamily={FONT6} fontWeight={700} fontSize={190} fill="#ffd166" stroke={P4.line} strokeWidth={18} paintOrder="stroke" style={{filter: 'drop-shadow(0 0 22px rgba(255,90,50,0.65))'}}>
                 {c.num}
               </text>
             </g>
@@ -202,7 +204,7 @@ export const ExamScene = ({t}: {t: number}) => {
         {wow && <rect width={W} height={H} fill="#fff8e8" opacity={0.55 * (1 - ramp(t, 18.4, 18.64))} />}
       </svg>
       {t < 18.4 && (
-        <div style={{position: 'absolute', left: 0, right: 0, top: 146, display: 'flex', justifyContent: 'center', opacity: ramp(t, 14.3, 14.5) * (1 - ramp(t, 16.4, 16.55))}}>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 146, display: 'flex', justifyContent: 'center', opacity: ramp(t, 14.3, 14.5) * (1 - ramp(t, 15.68, 15.86))}}>
           <div style={{fontFamily: FONT6, fontWeight: 600, fontSize: 44, color: '#dbe9ff', letterSpacing: 8, textShadow: '0 0 18px rgba(120,180,255,0.5)'}}>
             খাতায় ৩টা ভুল
           </div>

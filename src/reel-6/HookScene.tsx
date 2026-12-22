@@ -31,16 +31,9 @@ export const HookScene = ({t}: {t: number}) => {
           stroke={redWhite.stroke}
           strokeW={18}
           glow={redWhite.glow}
-          top={150}
+          top={86}
           end={2.55}
         />
-      )}
-      {isClock && (
-        <div style={{position: 'absolute', left: 0, right: 0, top: 372, display: 'flex', justifyContent: 'center', opacity: ramp(t, 0.6, 0.9) * (1 - ramp(t, 2.3, 2.55))}}>
-          <div style={{fontFamily: FONT6, fontWeight: 600, fontSize: 46, color: '#dbe9ff', letterSpacing: 10, textShadow: '0 0 20px rgba(120,180,255,0.55)'}}>
-            সকাল ৯টা ৫৫ মিনিট
-          </div>
-        </div>
       )}
       {!isClock && (
         <PopWords
@@ -51,13 +44,13 @@ export const HookScene = ({t}: {t: number}) => {
           stroke={redWhite.stroke}
           strokeW={16}
           glow={redWhite.glow}
-          top={300}
+          top={120}
           end={6.9}
           gap={20}
         />
       )}
       {!isClock && (
-        <div style={{position: 'absolute', left: 0, right: 0, top: 492, display: 'flex', justifyContent: 'center', opacity: ramp(t, 3.7, 4.0) * (1 - ramp(t, 6.6, 6.95))}}>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 318, display: 'flex', justifyContent: 'center', opacity: ramp(t, 3.7, 4.0) * (1 - ramp(t, 6.6, 6.95))}}>
           <div
             style={{
               fontFamily: FONT6, fontWeight: 700, fontSize: 58, color: '#fff3d6',

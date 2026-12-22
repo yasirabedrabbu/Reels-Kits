@@ -29,26 +29,40 @@ const BenchWide = ({t}: {t: number}) => {
         <BenchWood id="bw6" foreground={false} />
         {/* Rafi seated on the bench */}
         <g transform={`translate(${560 + sway} 0)`}>
-          {/* legs: seated, knees forward */}
-          <path d="M-40 1300 Q-40 1380 -110 1400 L-150 1600" fill="none" stroke={C.line} strokeWidth={128} strokeLinecap="round" />
-          <path d="M-40 1300 Q-40 1380 -110 1400 L-150 1600" fill="none" stroke="#2f3846" strokeWidth={104} strokeLinecap="round" />
-          <path d="M60 1300 Q60 1380 -10 1400 L-50 1600" fill="none" stroke={C.line} strokeWidth={128} strokeLinecap="round" />
-          <path d="M60 1300 Q60 1380 -10 1400 L-50 1600" fill="none" stroke="#3a4454" strokeWidth={104} strokeLinecap="round" />
-          <ellipse cx={-166} cy={1622} rx={84} ry={34} fill="#1c1512" {...L6} strokeWidth={12} />
-          <ellipse cx={-62} cy={1622} rx={84} ry={34} fill="#1c1512" {...L6} strokeWidth={12} />
-          {/* torso + head */}
-          <g transform="translate(0 10) scale(0.62)">
-            <g transform="translate(0 860)">
-              <RafiFace t={t} viseme={lip.viseme} open={lip.open} lookX={0} lookY={0.8} mood="neutral" sweat={0.2} seed={1} />
-            </g>
+          {/* shins + shoes below seat (seat drawn over later) */}
+          <path d="M-78 1330 Q-86 1470 -120 1596" fill="none" stroke={C.line} strokeWidth={122} strokeLinecap="round" />
+          <path d="M-78 1330 Q-86 1470 -120 1596" fill="none" stroke="#33475e" strokeWidth={96} strokeLinecap="round" />
+          <path d="M82 1330 Q84 1470 52 1596" fill="none" stroke={C.line} strokeWidth={122} strokeLinecap="round" />
+          <path d="M82 1330 Q84 1470 52 1596" fill="none" stroke="#3d5270" strokeWidth={96} strokeLinecap="round" />
+          <ellipse cx={-136} cy={1632} rx={86} ry={34} fill="#1c1512" {...L6} strokeWidth={12} />
+          <ellipse cx={40} cy={1632} rx={86} ry={34} fill="#1c1512" {...L6} strokeWidth={12} />
+          {/* torso (shirt) */}
+          <path d="M-196 1100 Q-210 1014 -112 992 L112 992 Q210 1014 196 1100 L176 1362 Q0 1388 -176 1362 Z" fill="#7ea6c9" {...L6} strokeWidth={15} />
+          <path d="M-196 1100 Q-210 1014 -112 992 L112 992 Q210 1014 196 1100" fill="none" stroke="#bcd8ef" strokeWidth={7} opacity={0.5} />
+          {/* collar + button placket */}
+          <path d="M-74 994 L0 1082 L74 994 L46 980 L0 1034 L-46 980 Z" fill="#a9c8e2" {...L6} strokeWidth={11} />
+          <path d="M0 1082 V1360" stroke="#5d86aa" strokeWidth={7} opacity={0.55} />
+          {/* neck */}
+          <rect x={-44} y={944} width={88} height={74} rx={20} fill="#d59a70" {...L6} strokeWidth={13} />
+          {/* head */}
+          <g transform="translate(0 884) scale(0.62)">
+            <RafiFace t={t} viseme={lip.viseme} open={lip.open} lookX={0} lookY={0.75} mood="neutral" sweat={0.2} seed={1} />
           </g>
-          {/* two hands holding ticket in lap/chest */}
-          <g transform="translate(0 1310)">
-            <g transform="rotate(-4) scale(0.2) translate(-480 -260)">
+          {/* arms: shoulders -> elbows -> hands holding the ticket at chest */}
+          {[-1, 1].map((sd) => (
+            <g key={sd}>
+              <path d={`M${sd * 168} 1078 Q${sd * 232} 1132 ${sd * 196} 1200 Q${sd * 168} 1216 ${sd * 142} 1168`} fill="none" stroke={C.line} strokeWidth={94} strokeLinecap="round" />
+              <path d={`M${sd * 168} 1078 Q${sd * 232} 1132 ${sd * 196} 1200 Q${sd * 168} 1216 ${sd * 142} 1168`} fill="none" stroke="#7ea6c9" strokeWidth={72} strokeLinecap="round" />
+            </g>
+          ))}
+          {/* ticket + two hands */}
+          <g transform="translate(0 1150)">
+            <ellipse cx={0} cy={12} rx={112} ry={70} fill="#000" opacity={0.22} style={{filter: 'blur(8px)'}} />
+            <g transform="rotate(-4) scale(0.21) translate(-480 -260)">
               <TicketFrontCard id="bw6t" t={t} glow={0.25} />
             </g>
-            <HandArt x={-166} y={-28} rot={66} s={0.36} grip={0.55} col="#b97c55" shadow={false} />
-            <HandArt x={166} y={-28} rot={-66} s={0.36} grip={0.55} col="#b97c55" shadow={false} />
+            <HandArt x={-116} y={-6} rot={70} s={0.33} grip={0.55} col="#b97c55" shadow={false} />
+            <HandArt x={116} y={-6} rot={-70} s={0.33} grip={0.55} col="#b97c55" shadow={false} />
           </g>
         </g>
         <BenchWood id="bw6b" foreground />
@@ -211,7 +225,7 @@ const RafiTears = ({t}: {t: number}) => {
         <path d={`M${840 + rayShift} -140 L${1140 + rayShift} -140 L${420 - rayShift} 1920 L${-80 - rayShift} 1920 Z`} fill="url(#rt6-ray)" />
         <path d={`M${1000 + rayShift * 0.6} -140 L${1180 + rayShift * 0.6} -140 L${740 - rayShift * 0.6} 1920 L${500 - rayShift * 0.6} 1920 Z`} fill="url(#rt6-ray)" opacity={0.6} />
       </g>
-      <g transform={`translate(540 ${900 + bob}) scale(${2.82 * zoom})`}>
+      <g transform={`translate(540 ${640 + bob}) scale(${2.6 * zoom})`}>
         <RafiFace
           t={t} viseme={lip.viseme} open={lip.open * 0.6}
           lookX={0} lookY={0.15} mood="sad" browTilt={-9} browY={-7}
@@ -221,7 +235,8 @@ const RafiTears = ({t}: {t: number}) => {
       {/* warm leak in corner */}
       <rect x={-400} y={0} width={W + 800} height={H} fill="url(#rt6-warm)" opacity={0.35} style={{mixBlendMode: 'screen'}} />
       <DustMotes t={t} n={28} x={40} y={300} w={1000} h={1200} o={0.65} seed="rt6" up={10} />
-      <Sparkle x={820} y={520} r={16 + 5 * Math.sin(t * 5)} col="#fff0c0" o={0.6} />
+      <Sparkle x={870} y={300} r={16 + 5 * Math.sin(t * 5)} col="#fff0c0" o={0.6} />
+      <Sparkle x={200} y={360} r={12 + 4 * Math.sin(t * 6 + 1)} col="#fff0c0" o={0.55} />
       <Vignette6 id="rt6" strength={0.82} cy={0.44} inner={0.34} />
     </g>
   );

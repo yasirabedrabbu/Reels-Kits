@@ -245,9 +245,9 @@ const HandLift = ({t}: {t: number}) => {
                 s={0.56} grip={0.68} tremor={tremor} col="#b98a62"
               />
               {/* thumb from left edge pinching */}
-              <g transform={`translate(${352 + tremor * 0.5} ${988}) rotate(${-96 + tremor * 1.2})`}>
-                <ellipse cx={30} cy={18} rx={62} ry={34} fill="#b98a62" {...L6} strokeWidth={11} />
-                <ellipse cx={6} cy={4} rx={20} ry={12} fill="#e6c6a6" opacity={0.55} />
+              <g transform={`translate(${338 + tremor * 0.5} ${1040}) rotate(${-96 + tremor * 1.2})`}>
+                <ellipse cx={30} cy={18} rx={52} ry={28} fill="#b98a62" {...L6} strokeWidth={11} />
+                <ellipse cx={6} cy={4} rx={18} ry={10} fill="#e6c6a6" opacity={0.55} />
               </g>
             </g>
             {/* ring outline on ticket */}
@@ -277,7 +277,7 @@ const SirShock = ({t}: {t: number}) => {
         <g transform={`translate(540 960) scale(${bgIn}) translate(-540 -960)`}>
           <OfficeBackdrop t={t} id="of6s" />
         </g>
-        <g transform={`translate(${540 + shake} ${930 + shake * 0.5}) scale(${faceS})`}>
+        <g transform={`translate(${540 + shake} ${830 + shake * 0.5}) scale(${faceS})`}>
           <SirFace
             t={t} viseme={lip.viseme} open={lip.open}
             lookX={0.05} lookY={0.55} mood={prog > 0.5 ? 'trembling' : 'blank'}
@@ -288,11 +288,11 @@ const SirShock = ({t}: {t: number}) => {
           <path d="M-212 -110 Q-224 -308 0 -320 Q224 -308 212 -110" fill="none" stroke="#cfe6ff" strokeWidth={12} opacity={0.3} />
         </g>
         {/* ticket + trembling hand foreground bottom */}
-        <g transform={`translate(${shake * 1.4} ${640 - 40 * prog})`}>
-          <g transform="translate(540 1310) rotate(-5) scale(0.32) translate(-480 -260)">
+        <g transform={`translate(${shake * 1.4} ${-24 * prog})`}>
+          <g transform="translate(660 1600) rotate(-5) scale(0.34) translate(-480 -260)">
             <TicketFrontCard id="hl6ticket2" t={t} glow={0.45} />
           </g>
-          <HandArt x={712} y={1280} rot={-74} s={0.6} grip={0.7} tremor={tremor * 1.15} col="#b98a62" />
+          <HandArt x={892} y={1572} rot={-74} s={0.62} grip={0.7} tremor={tremor * 1.15} col="#b98a62" />
         </g>
         {/* heartbeat dark pulse at edges */}
         <rect width={W} height={H} fill="url(#ss6-pulse)" opacity={0.55} />

@@ -78,7 +78,7 @@ const RafiSmile = ({t}: {t: number}) => {
         <rect x={690} y={150} width={330} height={470} fill="#ffe2a8" opacity={0.4} />
         <rect x={60} y={300} width={200} height={440} fill="#1f2c3c" />
       </g>
-      <g transform={`translate(540 ${900 + bob}) scale(${2.9 * push})`}>
+      <g transform={`translate(540 ${730 + bob}) scale(${2.9 * push})`}>
         <RafiFace
           t={t} viseme="rest" open={0} lookX={-0.1} lookY={0.1}
           mood="smile" browY={-8} eyeWide={0.12} wet={0.25 * smile} sweat={0.25} seed={1}
