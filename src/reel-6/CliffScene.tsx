@@ -20,7 +20,7 @@ const RafiWiden = ({t}: {t: number}) => {
   const wide = ramp(t, 55.25, 56.35, 0, 1, outCubic);
   const push = 1 + 0.08 * ramp(t, 54.65, 58.1);
   const shake = Math.sin(t * 23) * 1.2;
-  const lip = lipAt(t, 'none');
+  const lip = lipAt(t, 'rafi');
   return (
     <g>
       <defs>
@@ -43,7 +43,7 @@ const RafiWiden = ({t}: {t: number}) => {
       </g>
       <g transform={`translate(${540 + shake} ${940 + shake * 0.4}) scale(${2.95 * push})`}>
         <RafiFace
-          t={t} viseme={lip.viseme} open={0}
+          t={t} viseme={lip.viseme} open={lip.open}
           lookX={0} lookY={-0.1} mood="surprised" browY={-8 - 16 * wide} browTilt={-6}
           eyeWide={0.2 + 1.05 * wide} wet={0.35 + 0.25 * wide} sweat={0.2} seed={1}
         />

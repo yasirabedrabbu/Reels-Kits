@@ -4,7 +4,7 @@ export type Act = 'idle' | 'walk' | 'run' | 'sit' | 'eat' | 'read' | 'draw' | 'p
 export type Mood = 'neutral' | 'happy' | 'sad' | 'tired' | 'surprised';
 export type Viseme = 'rest' | 'A' | 'E' | 'O' | 'M' | 'half';
 
-type P = {look: Look; t: number; seed: number; act: Act; mood: Mood; viseme: Viseme; open: number; face?: 1 | -1; lookX?: number};
+type P = {look: Look; t: number; seed: number; act: Act; mood: Mood; viseme: Viseme; open: number; face?: 1 | -1; lookX?: number; noShadow?: boolean};
 type V = [number, number];
 
 const line = {stroke: C.line, strokeWidth: 6, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
@@ -77,7 +77,7 @@ const Mouth = ({v, open, mood}: {v: Viseme; open: number; mood: Mood}) => {
 };
 
 // Origin = duto payer majhkhane (mati). Uchchota ~870.
-export const Character = ({look, t, seed, act, mood, viseme, open, face = 1, lookX = 0}: P) => {
+export const Character = ({look, t, seed, act, mood, viseme, open, face = 1, lookX = 0, noShadow = false}: P) => {
   const sitting = ['sit', 'sitTalk', 'eat', 'draw', 'slump', 'pedal'].includes(act);
   const moving = act === 'walk' || act === 'run';
   const speed = act === 'run' ? 11 : 6;
@@ -125,7 +125,7 @@ export const Character = ({look, t, seed, act, mood, viseme, open, face = 1, loo
 
   return (
     <g transform={`scale(${face} 1)`}>
-      <ellipse cx={0} cy={6} rx={165} ry={24} fill={C.line} opacity={0.22} />
+      {!noShadow && <ellipse cx={0} cy={6} rx={165} ry={24} fill={C.line} opacity={0.22} />}
       {leg(-1)}{leg(1)}
       <g transform={`translate(0 ${bob + drop}) rotate(${lean} 0 -250)`}>
         {long && (

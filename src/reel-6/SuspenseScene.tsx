@@ -1,5 +1,6 @@
 import {AbsoluteFill, Easing} from 'remotion';
-import {C} from '../theme';
+import {cast} from '../theme';
+import {RigCharacter} from '../rig/RigCharacter';
 import {DustMotes, H, HandArt, inOut, outBack, outCubic, P4, ramp, Sparkle, W} from '../reel-4/common';
 import {RafiFace, SirFace} from './Faces';
 import {ColdDust, FONT6, L6, OfficeBackdrop, OfficeChairBack, TicketFrontCard, Vignette6} from './Scenery6';
@@ -53,34 +54,15 @@ const OfficeFloorLow = ({t}: {t: number}) => {
         <path d="M-200 700 Q540 470 1280 700" fill="none" stroke="#4a6f92" strokeWidth={6} opacity={0.4} />
         <path d="M-200 1280 H1280" stroke="#0e1c2e" strokeWidth={10} opacity={0.5} />
 
-        {/* Rafi standing behind desk, low angle */}
-        <g transform={`translate(540 760) rotate(${bow * 10} 0 520)`}>
-          {/* legs */}
-          <path d="M-90 480 L-100 880" stroke={C.line} strokeWidth={132} strokeLinecap="round" />
-          <path d="M-90 480 L-100 880" stroke="#2f3846" strokeWidth={110} strokeLinecap="round" />
-          <path d="M90 480 L100 880" stroke={C.line} strokeWidth={132} strokeLinecap="round" />
-          <path d="M90 480 L100 880" stroke="#2f3846" strokeWidth={110} strokeLinecap="round" />
-          {/* bow: upper body pivots forward (down) */}
-          <g transform={`translate(0 ${bow * 70}) scale(1 ${1 - bow * 0.16})`}>
-            {/* torso shirt (blue shirt, chest forward) */}
-            <path d="M-236 560 Q-250 260 -120 180 L120 180 Q250 260 236 560 Q0 600 -236 560 Z" fill="#7ea6c9" {...L6} strokeWidth={16} />
-            <path d="M-120 180 L0 320 L120 180" fill="#9fc0dd" {...L6} strokeWidth={13} />
-            <path d="M-220 420 Q-120 470 -20 430" fill="none" stroke="#5c85a8" strokeWidth={10} opacity={0.5} />
-            {/* pocket on shirt (ticket slips from here later) */}
-            <path d="M90 400 H190 V470 Q140 500 90 470 Z" fill="#6f97ba" {...L6} strokeWidth={10} />
-            {/* arms hanging, faint clasped hands in front */}
-            <path d="M-230 260 Q-300 430 -190 560" fill="none" stroke={C.line} strokeWidth={84} strokeLinecap="round" />
-            <path d="M-230 260 Q-300 430 -190 560" fill="none" stroke="#7ea6c9" strokeWidth={64} strokeLinecap="round" />
-            <path d="M230 260 Q300 430 190 560" fill="none" stroke={C.line} strokeWidth={84} strokeLinecap="round" />
-            <path d="M230 260 Q300 430 190 560" fill="none" stroke="#7ea6c9" strokeWidth={64} strokeLinecap="round" />
-            {/* bowed head */}
-            <g transform={`translate(0 ${-120 + bow * 110}) scale(${0.52})`}>
-              <RafiFace
-                t={t} viseme={bow > 0.5 ? 'rest' : lipAt(t, 'rafi').viseme} open={bow > 0.5 ? 0 : lipAt(t, 'rafi').open}
-                lookY={bow * 0.8} mood={bow > 0.4 ? 'neutral' : 'smile'} sweat={0.3} blinks={bow > 0.3 ? 0.12 : 1} seed={1}
-              />
-            </g>
-          </g>
+        {/* Rafi standing behind desk, low angle (canonical Character) */}
+        <g transform={`translate(540 1690) rotate(${bow * 10} 0 -360) scale(1.6)`}>
+          <RigCharacter
+            look={cast.rafi} seed={1} act="idle"
+            mood={bow > 0.4 ? 'neutral' : 'happy'}
+            viseme={bow > 0.5 ? 'rest' : lipAt(t, 'rafi').viseme}
+            open={bow > 0.5 ? 0 : lipAt(t, 'rafi').open}
+            lookX={0}
+          />
         </g>
       </g>
       {/* desk foreground bottom */}

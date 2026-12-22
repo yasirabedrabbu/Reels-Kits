@@ -5,6 +5,7 @@ import {Reel5, Reel5Props} from './reel-5/Reel5';
 import {Reel6, Reel6Props} from './reel-6/Reel6';
 import {Thumb4, Thumb5} from './reel-5/Thumbs';
 import {Thumb6} from './reel-6/Thumbs';
+import {RigTest} from './RigTest';
 import {videos} from './videos.json';
 
 const FPS = 60;
@@ -36,5 +37,6 @@ export const Root = () => (
     <Composition id="thumb-4" component={Thumb4} width={1080} height={1920} fps={30} durationInFrames={1} />
     <Composition id="thumb-5" component={Thumb5} width={1080} height={1920} fps={30} durationInFrames={1} />
     <Composition id="thumb-6" component={Thumb6} width={1080} height={1920} fps={30} durationInFrames={1} />
+    <Composition id="rig-test" component={RigTest} width={1080} height={1920} fps={FPS} durationInFrames={960} />
   </>
 );

@@ -1,5 +1,6 @@
 import {AbsoluteFill, Easing} from 'remotion';
-import {C} from '../theme';
+import {C, cast} from '../theme';
+import {RigCharacter} from '../rig/RigCharacter';
 import {DustMotes, H, HandArt, inOut, outBack, outCubic, P4, ramp, W} from '../reel-4/common';
 import {ColdNote} from '../reel-5/TextFx';
 import {RafiFace, SirFace} from './Faces';
@@ -69,7 +70,6 @@ const SirAtDesk = ({t}: {t: number}) => {
 // ---------------- Shot 4: OTS Rafi panting at the door ----------------
 const RafiAtDoor = ({t}: {t: number}) => {
   const pant = 0.5 + 0.5 * Math.sin(t * 8.2);
-  const lip = lipAt(t, 'sir');
   const shake = Math.sin(t * 9.4) * 2.2;
   const breathe = pant * 7;
   return (
@@ -119,24 +119,12 @@ const RafiAtDoor = ({t}: {t: number}) => {
       {/* light shaft from door across floor */}
       <path d="M200 300 L900 300 L1300 1920 L-200 1920 Z" fill="url(#rd6-shaft)" opacity={0.35} style={{mixBlendMode: 'screen'}} />
 
-      {/* RAFI standing at door, panting, sweat */}
-      <g transform={`translate(${560 + shake} ${1090 - breathe * 0.5}) scale(0.92)`}>
-        <ellipse cx={0} cy={290} rx={240} ry={44} fill="#000" opacity={0.32} />
-        {/* legs */}
-        <path d="M-86 120 L-92 300" stroke={C.line} strokeWidth={112} strokeLinecap="round" />
-        <path d="M-86 120 L-92 300" stroke="#2f3846" strokeWidth={92} strokeLinecap="round" />
-        <path d="M86 120 L96 300" stroke={C.line} strokeWidth={112} strokeLinecap="round" />
-        <path d="M86 120 L96 300" stroke="#2f3846" strokeWidth={92} strokeLinecap="round" />
-        <ellipse cx={-92} cy={300} rx={72} ry={30} fill="#1c1512" {...L6} strokeWidth={11} />
-        <ellipse cx={96} cy={300} rx={72} ry={30} fill="#1c1512" {...L6} strokeWidth={11} />
-      </g>
-      <g transform={`translate(${560 + shake} ${960 - breathe}) scale(1.0)`}>
-        <g transform="translate(0 260) scale(0.98)">
-          <RafiFace
-            t={t} viseme={lip.viseme === 'rest' ? 'half' : lip.viseme} open={lip.open > 0.05 ? Math.max(lip.open, 0.35 + 0.3 * pant) : 0.2 + 0.32 * pant}
-            lookX={0.3} lookY={0.1} mood="determined" browTilt={7} browY={4} sweat={0.85} eyeWide={0.15} seed={1}
-          />
-        </g>
+      {/* RAFI standing at door, panting (canonical Character) */}
+      <g transform={`translate(${560 + shake} ${1890 - breathe * 0.6}) scale(1.4)`}>
+        <RigCharacter
+          look={cast.rafi} seed={1} act="idle" mood="neutral"
+          viseme={pant > 0.55 ? 'half' : 'rest'} open={0.2 + 0.42 * pant} lookX={0.25}
+        />
       </g>
       {/* sir OTS shoulder silhouette bottom-left */}
       <g>

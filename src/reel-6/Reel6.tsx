@@ -63,7 +63,7 @@ const Caption6 = ({t}: {t: number}) => {
         : '0 10px 0 rgba(0,0,0,0.42), 0 0 28px rgba(90,150,220,0.3)';
 
   return (
-    <div style={{position: 'absolute', left: 34, right: 34, bottom: 474, display: 'flex', justifyContent: 'center', opacity: fadeIn * fadeOut}}>
+    <div style={{position: 'absolute', left: 34, right: 34, bottom: 220, display: 'flex', justifyContent: 'center', opacity: fadeIn * fadeOut}}>
       <div
         style={{
           transform: `scale(${pop})`, maxWidth: 1012, background: bg,

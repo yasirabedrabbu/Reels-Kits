@@ -1,9 +1,10 @@
 import {AbsoluteFill, Easing} from 'remotion';
-import {C} from '../theme';
-import {DustMotes, H, HandArt, inOut, outBack, outCubic, P4, ramp, Sparkle, W} from '../reel-4/common';
+import {cast} from '../theme';
+import {RigCharacter} from '../rig/RigCharacter';
+import {DustMotes, H, inOut, outBack, outCubic, P4, ramp, Sparkle, W} from '../reel-4/common';
 import {RafiFace} from './Faces';
 import {
-  BenchBackdrop, BenchWood, ColdDust, FONT6, HAND6, L6, PillowFlashback, TicketBackCard, TicketFrontCard, Vignette6,
+  BenchBackdrop, BenchWood, ColdDust, FONT6, HAND6, PillowFlashback, TicketBackCard, TicketFrontCard, Vignette6,
 } from './Scenery6';
 import {lipAt} from './lips';
 
@@ -27,43 +28,12 @@ const BenchWide = ({t}: {t: number}) => {
       <BenchBackdrop t={t} id="bw6" warm={warm} />
       <g transform={`translate(560 1120) scale(${push}) translate(-560 -1120)`}>
         <BenchWood id="bw6" foreground={false} />
-        {/* Rafi seated on the bench */}
-        <g transform={`translate(${560 + sway} 0)`}>
-          {/* shins + shoes below seat (seat drawn over later) */}
-          <path d="M-78 1330 Q-86 1470 -120 1596" fill="none" stroke={C.line} strokeWidth={122} strokeLinecap="round" />
-          <path d="M-78 1330 Q-86 1470 -120 1596" fill="none" stroke="#33475e" strokeWidth={96} strokeLinecap="round" />
-          <path d="M82 1330 Q84 1470 52 1596" fill="none" stroke={C.line} strokeWidth={122} strokeLinecap="round" />
-          <path d="M82 1330 Q84 1470 52 1596" fill="none" stroke="#3d5270" strokeWidth={96} strokeLinecap="round" />
-          <ellipse cx={-136} cy={1632} rx={86} ry={34} fill="#1c1512" {...L6} strokeWidth={12} />
-          <ellipse cx={40} cy={1632} rx={86} ry={34} fill="#1c1512" {...L6} strokeWidth={12} />
-          {/* torso (shirt) */}
-          <path d="M-196 1100 Q-210 1014 -112 992 L112 992 Q210 1014 196 1100 L176 1362 Q0 1388 -176 1362 Z" fill="#7ea6c9" {...L6} strokeWidth={15} />
-          <path d="M-196 1100 Q-210 1014 -112 992 L112 992 Q210 1014 196 1100" fill="none" stroke="#bcd8ef" strokeWidth={7} opacity={0.5} />
-          {/* collar + button placket */}
-          <path d="M-74 994 L0 1082 L74 994 L46 980 L0 1034 L-46 980 Z" fill="#a9c8e2" {...L6} strokeWidth={11} />
-          <path d="M0 1082 V1360" stroke="#5d86aa" strokeWidth={7} opacity={0.55} />
-          {/* neck */}
-          <rect x={-44} y={944} width={88} height={74} rx={20} fill="#d59a70" {...L6} strokeWidth={13} />
-          {/* head */}
-          <g transform="translate(0 884) scale(0.62)">
-            <RafiFace t={t} viseme={lip.viseme} open={lip.open} lookX={0} lookY={0.75} mood="neutral" sweat={0.2} seed={1} />
-          </g>
-          {/* arms: shoulders -> elbows -> hands holding the ticket at chest */}
-          {[-1, 1].map((sd) => (
-            <g key={sd}>
-              <path d={`M${sd * 168} 1078 Q${sd * 232} 1132 ${sd * 196} 1200 Q${sd * 168} 1216 ${sd * 142} 1168`} fill="none" stroke={C.line} strokeWidth={94} strokeLinecap="round" />
-              <path d={`M${sd * 168} 1078 Q${sd * 232} 1132 ${sd * 196} 1200 Q${sd * 168} 1216 ${sd * 142} 1168`} fill="none" stroke="#7ea6c9" strokeWidth={72} strokeLinecap="round" />
-            </g>
-          ))}
-          {/* ticket + two hands */}
-          <g transform="translate(0 1150)">
-            <ellipse cx={0} cy={12} rx={112} ry={70} fill="#000" opacity={0.22} style={{filter: 'blur(8px)'}} />
-            <g transform="rotate(-4) scale(0.21) translate(-480 -260)">
-              <TicketFrontCard id="bw6t" t={t} glow={0.25} />
-            </g>
-            <HandArt x={-116} y={-6} rot={70} s={0.33} grip={0.55} col="#b97c55" shadow={false} />
-            <HandArt x={116} y={-6} rot={-70} s={0.33} grip={0.55} col="#b97c55" shadow={false} />
-          </g>
+        {/* Rafi seated on the bench (canonical Character) */}
+        <g transform={`translate(${560 + sway} 1600) scale(1.45)`}>
+          <RigCharacter
+            look={cast.rafi} seed={1} act="sit" mood="neutral"
+            viseme={lip.viseme} open={lip.open} lookX={0} gesture="ticket"
+          />
         </g>
         <BenchWood id="bw6b" foreground />
         {/* warm light leak from top-right */}
